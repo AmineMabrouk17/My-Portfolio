@@ -18,7 +18,7 @@
     "headlineAccent": "end to end.",
     "role": "Full Stack Developer — Angular · Laravel · Next.js · Python",
     "cta1": "Discuss your project",
-    "cta2": "See all 6 live projects"
+    "cta2": "See all 7 live projects"
   },
   "wordmark": {
     "word": "AMINE",
@@ -47,7 +47,7 @@
   "about": {
     "num": "01 / ABOUT",
     "h2": "Engineer who ships.",
-    "sub": "Six shipped products: full-stack web platforms and Telegram bots.",
+    "sub": "Seven shipped products: full-stack web platforms and Telegram bots.",
     "bio": "I build products end to end — schema, API, interface, deploy. RakT3adiBot is an Arabic-first exam planner that reads photographed homework and takes plain Tunisian Arabic, with 130 tests, an idempotent 30-second scheduler and seven rotating backups; Cast n Cue runs on Cloudflare Workers and D1; BudgetIQ puts Gemini inside a live finance dashboard. Different stacks, one standard.",
     "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • SaletBot · Arabic-first"
   },
@@ -94,7 +94,7 @@
   "proj": {
     "num": "04 / PROJECTS",
     "h2": "Things I'm building.",
-    "sub": "Six projects — web platforms and Telegram bots. Every card carries the case study, the stack, and a live link or a way to ask about it.",
+    "sub": "Seven projects — web platforms and Telegram bots. Every card carries the case study, the stack, and a live link or a way to ask about it.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · D1 Database",
       "title": "Cast n Cue — Movie & TV Tracker",
@@ -134,6 +134,14 @@
       "solution": "Built a private Arabic bot around authoritative sources: AlAdhan prayer times for Tunisia with cached fallback, T-15 and exact-time reminders, a Hisn al-Muslim athkar corpus with daily rotation, and a 900px Qibla compass. Gemini answers only within prayer and athkar bounds, refuses fatwas, and falls back to stored text when it cannot reach the model.",
       "result": "One quiet daily assistant where every schedule and dhikr is sourced, and the AI never becomes the authority.",
       "one": "Prayer times and athkar, sourced and scheduled."
+    },
+    "smartpaste": {
+      "sub": "React 19 · Vite · Supabase · Tailwind CSS",
+      "title": "Smart-Paste Notebook — Clipboard-First Notes",
+      "problem": "A copied table, chart, or snippet usually dies in the clipboard: note apps ask you to pick a block type or an editor, and the save step is easy to forget.",
+      "solution": "Built a React 19 + Vite app around one gesture: paste anywhere and a global engine detects Markdown, HTML, or an image, renders it as a block, and auto-saves to Supabase after 600 ms. Pasted HTML runs in a sandboxed iframe with scripts so live charts keep working; pages are isolated by row-level security and images live in a private bucket behind one-hour signed URLs.",
+      "result": "A notebook with no Save button and no format picker — the clipboard is the whole input, and every block stays private to its owner across devices.",
+      "one": "Paste Markdown, HTML, or an image — it becomes a saved block."
     },
     "demo": "View Live Demo",
     "source": "Source Code",

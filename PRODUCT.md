@@ -55,6 +55,7 @@ Real, publicly reachable projects with live URLs and source repos, as curated in
 - RakT3adiBot — Python Telegram revision bot: Arabic-first chat with an allowlisted tool layer plus photo/PDF reading through Gemini, 130 tests.
 - SaletBot — Python Telegram prayer-times/athkar bot.
 - Crypto & Stocks Dashboard — real-time Binance WebSocket + Yahoo Finance, with a Rust (axum/tokio) backend workspace of nine crates.
+- Smart-Paste Notebook — React 19 + Vite + Supabase notebook where pasting Markdown, HTML, or an image becomes a saved, private block.
 - Compound: 130 pytest cases on RakT3adiBot, required CI on six repos, five systemd services in production.
 
 Also factual: Full Stack Developer at Infraway on the Nouara platform; a State Engineering Degree in Computer Science (M.Sc. equivalent); screenshots under `public/projects/`.

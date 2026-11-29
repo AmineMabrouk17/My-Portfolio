@@ -18,7 +18,7 @@
     "headlineAccent": "de bout en bout.",
     "role": "Développeur Full Stack — Angular · Laravel · Next.js · Python",
     "cta1": "Discuter de votre projet",
-    "cta2": "Voir les 6 projets en ligne"
+    "cta2": "Voir les 7 projets en ligne"
   },
   "wordmark": {
     "word": "AMINE",
@@ -47,7 +47,7 @@
   "about": {
     "num": "01 / À PROPOS",
     "h2": "Ingénieur qui livre.",
-    "sub": "Six produits livrés : plateformes web full-stack et bots Telegram.",
+    "sub": "Sept produits livrés : plateformes web full-stack et bots Telegram.",
     "bio": "Je construis des produits de bout en bout — schéma, API, interface, déploiement. RakT3adiBot est un planificateur de révision arabe-first qui lit les devoirs photographiés et comprend le tunisien, avec 130 tests, un ordonnanceur idempotent de 30 secondes et sept sauvegardes tournantes ; Cast n Cue tourne sur Cloudflare Workers et D1 ; BudgetIQ place Gemini dans un tableau de bord financier. Des stacks différentes, un seul standard.",
     "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • SaletBot · arabe d'abord"
   },
@@ -94,7 +94,7 @@
   "proj": {
     "num": "04 / PROJETS",
     "h2": "Ce que je construis.",
-    "sub": "Six projets — plateformes web et bots Telegram. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
+    "sub": "Sept projets — plateformes web et bots Telegram. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · Base D1",
       "title": "Cast n Cue — Suivi de films & séries",
@@ -134,6 +134,14 @@
       "solution": "Développement d'un bot arabe privé autour de sources fiables : horaires AlAdhan pour la Tunisie avec cache de secours, rappels à T-15 et à l'heure exacte, corpus d'athkar Hisn al-Muslim avec rotation quotidienne, et boussole Qibla de 900 px. Gemini répond uniquement dans le cadre de la prière et des athkar, refuse les fatwas et se rabat sur le texte stocké lorsqu'il ne peut pas joindre le modèle.",
       "result": "Un assistant quotidien discret où chaque horaire et chaque dhikr est sourcé, et où l'IA ne devient jamais l'autorité.",
       "one": "Horaires de prière et athkar, sourcés et planifiés."
+    },
+    "smartpaste": {
+      "sub": "React 19 · Vite · Supabase · Tailwind CSS",
+      "title": "Smart-Paste Notebook — Notes par collage",
+      "problem": "Un tableau, un graphique ou un extrait copié meurt souvent dans le presse-papiers : les applis de notes demandent de choisir un type de bloc ou un éditeur, et l'étape d'enregistrement s'oublie.",
+      "solution": "Développement d'une app React 19 + Vite autour d'un seul geste : coller n'importe où. Un moteur global détecte le Markdown, le HTML ou une image, l'affiche en bloc et l'enregistre automatiquement dans Supabase après 600 ms. Le HTML collé s'exécute dans une iframe isolée avec scripts pour garder les graphiques interactifs ; les pages sont cloisonnées par RLS et les images vivent dans un bucket privé derrière des URLs signées d'une heure.",
+      "result": "Un carnet sans bouton Enregistrer ni sélecteur de format — le presse-papiers est toute l'entrée, et chaque bloc reste privé pour son propriétaire sur tous ses appareils.",
+      "one": "Collez du Markdown, du HTML ou une image — c'est un bloc sauvegardé."
     },
     "demo": "Voir la démo",
     "source": "Code Source",
