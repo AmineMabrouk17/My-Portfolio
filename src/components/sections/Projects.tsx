@@ -85,7 +85,6 @@ const projects: Project[] = [
     caseStudy: { problem: "proj.smartpaste.problem", solution: "proj.smartpaste.solution", result: "proj.smartpaste.result" },
     tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Row-Level Security", "react-markdown"],
     link: "https://smart-paste-notebook.vercel.app",
-    source: "https://github.com/AmineMabrouk17/Smart-Paste-Notebook",
     screenshot: "/projects/smart-paste.webp",
   },
 ];

@@ -85,3 +85,11 @@
 **Decision:** Add Smart-Paste Notebook as the seventh project card, appended after the Telegram bots, with its live demo and GitHub source links, eight stack tags, and a 1200×800 WebP captured from the app's quiet demo mode. The hero CTA, About sub-line, and Projects sub-line move from six to seven, and the project is added to `PRODUCT.md` evidence.
 
 **Why:** It is a shipped, publicly reachable product with a distinct interaction model (global paste detection into Markdown, sandboxed HTML, and private images), so it earns a full Problem → Solution → Result card rather than a skills mention. The screenshot was taken at the card's exact 3:2 ratio from `?demo=1&quiet=1` so the product UI fills the frame without cropping, matching the 1200×800 convention while keeping the card image at 47 KB.
+
+## 2026-11-29 — Smart-Paste source link withheld while the repo is private
+
+**Decision:** The Smart-Paste Notebook card exposes only its live demo, not a Source Code action. The GitHub repository stays private; the card can gain the source link once the repo is public.
+
+**Why:** An anonymous request to `github.com/AmineMabrouk17/Smart-Paste-Notebook` returns 404, so a Source Code button would ship a dead link on a page whose argument is working proof. The live demo is public and carries the product evidence, so it is the honest action to show.
+
+**Alternative considered:** Making the repository public to keep both actions — the repo contains no secrets, but changing a project's visibility is the owner's call, not a portfolio edit.
