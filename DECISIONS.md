@@ -93,3 +93,11 @@
 **Why:** An anonymous request to `github.com/AmineMabrouk17/Smart-Paste-Notebook` returns 404, so a Source Code button would ship a dead link on a page whose argument is working proof. The live demo is public and carries the product evidence, so it is the honest action to show.
 
 **Alternative considered:** Making the repository public to keep both actions — the repo contains no secrets, but changing a project's visibility is the owner's call, not a portfolio edit.
+
+## 2026-11-30 — Contact copy states openness to full-time remote roles
+
+**Decision:** The Contact panel copy becomes "Open to full-time remote roles and freelance collaborations.", with the French and Arabic locales rewritten to match rather than left saying the opposite.
+
+**Why:** The previous line explicitly ruled out full-time roles while still asking to be contacted, which is exactly what a recruiter in France or Germany screens on. Being open to remote full-time costs nothing and widens the filter instead of narrowing it. Translating the new line too matters because a French or Arabic-reading recruiter never sees the English string.
+
+**Alternative considered:** Editing the English string only — it would leave `/fr` and `/ar` telling the same recruiter the opposite of the English page.
