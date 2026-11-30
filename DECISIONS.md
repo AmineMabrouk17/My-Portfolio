@@ -101,3 +101,11 @@
 **Why:** The previous line explicitly ruled out full-time roles while still asking to be contacted, which is exactly what a recruiter in France or Germany screens on. Being open to remote full-time costs nothing and widens the filter instead of narrowing it. Translating the new line too matters because a French or Arabic-reading recruiter never sees the English string.
 
 **Alternative considered:** Editing the English string only — it would leave `/fr` and `/ar` telling the same recruiter the opposite of the English page.
+
+## 2026-11-30 — Hero and footer badges carry the remote full-time signal
+
+**Decision:** The hero status chip, the hero tag line, and the footer availability line all read "Open to remote full-time & freelance" (FR: "Ouvert au télétravail à temps plein et au freelance"; AR: "متاح للدوام الكامل عن بُعد والعمل الحر"), so every availability surface matches the Contact copy.
+
+**Why:** A recruiter reads the top of the page first. Leaving "Freelance" / "Available for freelance projects" up there while Contact offered full-time meant the page filtered itself out before the sentence that mattered was reached. `PRODUCT.md` had encoded "freelance-only, no open-job-search signals" as a hard constraint, so that stance was rewritten with the copy instead of left to contradict it.
+
+**Alternative considered:** Changing only the footer, treating the hero chip as a visual ornament — the chip is the first availability claim on the page, which is exactly the one a skimming recruiter registers.

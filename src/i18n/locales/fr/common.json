@@ -13,7 +13,7 @@
     "skip": "Aller au contenu"
   },
   "hero": {
-    "tag": "Disponible pour des projets freelance · Tunis · UTC+1",
+    "tag": "Ouvert au télétravail à temps plein et au freelance · Tunis · UTC+1",
     "headline": "J'ai construit un bot d'examen en arabe, une boutique Stripe et un tableau de bord financier IA,",
     "headlineAccent": "de bout en bout.",
     "role": "Développeur Full Stack — Angular · Laravel · Next.js · Python",
@@ -26,7 +26,7 @@
     "owner": "Amine Mabrouk",
     "role": "Développeur Full Stack",
     "location": "Tunis, Tunisie",
-    "availability": "Freelance",
+    "availability": "Ouvert au télétravail à temps plein et au freelance",
     "headline": "Amine Mabrouk, développeur full stack. Je construis et livre des plateformes web, des bots et des produits de bout en bout.",
     "left1": "Full-stack",
     "left2": "Plateformes web",
@@ -220,7 +220,7 @@
   "footer": {
     "built": "Fait avec",
     "in": "à",
-    "available": "Disponible pour des projets freelance",
+    "available": "Ouvert au télétravail à temps plein et au freelance",
     "location": "Tunis, Tunisie"
   },
   "strip": {

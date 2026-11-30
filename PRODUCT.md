@@ -25,7 +25,7 @@ Range with delivery depth: production full-stack web platforms (Angular/Laravel,
 
 - Based in Tunis, Tunisia; targets remote international roles and clients, with local roles as a secondary path.
 - Works in English, French, and Arabic; the site serves all three, including Arabic RTL.
-- **Current availability is freelance-only.** The site must not imply an open full-time job search.
+- **Current availability is remote full-time roles plus freelance.** The hero status, footer, and Contact all state it; none of them may imply freelance-only.
 - Part of the evaluation happens against the site itself: its motion, i18n, and structure are read as a sample of the person's craft.
 
 ## Capabilities and Constraints
@@ -65,7 +65,7 @@ Absent and must not be fabricated: client testimonials, commercial results, reve
 ## Product Principles
 
 1. **Show running work over describing intent.** A visitor should reach a live URL within one interaction.
-2. **Availability claims must stay current.** Freelance-only today; no open-job-search signals.
+2. **Availability claims must stay current.** Remote full-time plus freelance today; hero, footer, and Contact must agree with each other.
 3. **Range is the argument, depth is the proof.** Breadth across web platforms and bots only persuades alongside production detail.
 4. **Never trade truth for polish.** No invented metrics, clients, or outcomes.
 5. **The site is itself a work sample.** Craft on the page is read as skill, so regressions there cost credibility.
