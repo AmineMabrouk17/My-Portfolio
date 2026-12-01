@@ -58,9 +58,11 @@ export default function Navbar() {
       <nav
         ref={navRef}
         aria-label={t("nav.label")}
-        className="flex items-center justify-between w-full max-w-[720px] h-[52px] rounded-full border backdrop-blur-xl transition-all duration-300"
+        className="flex items-center justify-between w-full max-w-[720px] h-[52px] rounded-full border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300"
         style={{
-          paddingBlock: "5px",
+          /* 4px, not 5px: the pill is 52px tall, so this leaves a full 44px
+             content box for the language pill and the menu toggle. */
+          paddingBlock: "4px",
           paddingInlineStart: "24px",
           paddingInlineEnd: "6px",
           background: "rgba(23, 18, 19, 0.72)",
@@ -80,8 +82,8 @@ export default function Navbar() {
           ref={menuRef}
           id="primary-navigation"
           data-open={isMobileOpen}
-          className="nav-menu items-center gap-3 lg:flex max-lg:absolute max-lg:top-full max-lg:left-1/2 max-lg:-translate-x-1/2 max-lg:flex-col max-lg:bg-[rgba(23,18,19,0.98)] max-lg:p-6 max-lg:gap-1 max-lg:rounded-2xl max-lg:border max-lg:min-w-[220px] max-lg:mt-3"
-          style={{ borderColor: "rgba(243, 236, 230, 0.09)" }}
+          className="nav-menu items-center gap-3 lg:flex max-lg:absolute max-lg:top-full max-lg:left-1/2 max-lg:-translate-x-1/2 max-lg:flex-col max-lg:p-6 max-lg:gap-1 max-lg:rounded-2xl max-lg:border max-lg:min-w-[220px] max-lg:mt-3"
+          style={{ borderColor: "rgba(243, 236, 230, 0.13)" }}
         >
           {navLinks.map((link) => (
             <a
@@ -99,7 +101,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1.5">
           <a
             href="#contact"
-            className="inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--color-text)] text-[var(--color-accent-dark)] no-underline px-4 rounded-full text-[14px] font-semibold transition-all duration-200 hover:-translate-y-px hover:opacity-95"
+            className="inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--color-text)] text-[var(--color-accent-dark)] no-underline px-4 rounded-full text-[14px] font-semibold transition-[transform,opacity] duration-200 hover:-translate-y-px hover:opacity-95"
             onClick={() => setIsMobileOpen(false)}
           >
             {t("nav.contact")}

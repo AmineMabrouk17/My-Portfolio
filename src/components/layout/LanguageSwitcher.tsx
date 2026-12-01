@@ -46,7 +46,7 @@ export default function LanguageSwitcher() {
         aria-expanded={isOpen}
         aria-controls="language-menu"
         aria-label={`${t("nav.language")}: ${current.label}`}
-        className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-white/5 px-3 text-[14px] font-medium text-[var(--color-muted)] cursor-pointer transition-all duration-200 hover:border-[var(--color-border-2)] hover:bg-white/10 hover:text-[var(--color-text)] font-[inherit]"
+        className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-white/5 px-3 text-[14px] font-medium text-[var(--color-muted)] cursor-pointer transition-colors duration-200 hover:border-[var(--color-border-2)] hover:bg-white/10 hover:text-[var(--color-text)] font-[inherit]"
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(!isOpen);
@@ -79,7 +79,7 @@ export default function LanguageSwitcher() {
             type="button"
             lang={lang.code}
             aria-current={locale === lang.code ? "true" : undefined}
-            className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border-none bg-transparent px-3 text-start text-[14px] cursor-pointer transition-all duration-150 font-[inherit] ${
+            className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border-none bg-transparent px-3 text-start text-[14px] cursor-pointer transition-colors duration-150 font-[inherit] ${
               locale === lang.code
                 ? "text-[var(--color-accent)] bg-[color-mix(in_srgb,var(--color-accent)_8%,transparent)]"
                 : "text-[var(--color-muted)] hover:bg-white/5 hover:text-[var(--color-text)]"
