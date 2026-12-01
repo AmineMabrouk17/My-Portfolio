@@ -116,6 +116,12 @@
 
 .letters {
   display: flex;
+  /* The wordmark is a proper name in Latin script: it keeps Latin letter order
+     and letterforms even when the document is RTL, so `AMINE` never mirrors to
+     `ENIMA` for Arabic readers. `isolate` stops the neutral glyphs inside the
+     run from taking their direction from the surrounding paragraph. */
+  direction: ltr;
+  unicode-bidi: isolate;
   background: linear-gradient(180deg, #928881 0%, #f3ece6 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -234,12 +240,13 @@
 }
 
 .portrait {
+  --portrait-w: min(86vw, 22rem);
   grid-area: avatar;
   position: relative;
   z-index: 3;
   justify-self: center;
-  width: min(86vw, 22rem);
-  margin: -20vw calc(50vw - min(86vw, 22rem) / 2) 0;
+  width: var(--portrait-w);
+  margin: -20vw calc(50vw - var(--portrait-w) / 2) 0;
   transform-origin: 50% 100%;
   will-change: transform;
   animation: avatarRise 1s var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) 0.12s backwards;
@@ -328,7 +335,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 32px;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -502,29 +509,35 @@
     min-height: 40rem;
     max-height: 68rem;
     padding-top: 0;
+    /* The floating nav is fixed at 24px from the top and 52px tall, so the
+       first 76px of the viewport are spoken for. Everything below is keyed off
+       this one number so the identity line can never hide under the pill. */
+    --nav-clear: 5.25rem;
   }
 
   .meta {
     position: absolute;
-    inset-block-start: clamp(1.4rem, 2.6vh, 2.2rem);
+    inset-block-start: var(--nav-clear);
     inset-inline: 0;
   }
 
   .wordmark {
     position: absolute;
-    inset-block-start: clamp(4.75rem, 10vh, 6.5rem);
+    inset-block-start: calc(var(--nav-clear) + 1.75rem);
     inset-inline: 0;
     font-size: min(21.5vw, 40vh);
   }
 
   .portrait {
     width: auto;
-    height: min(52%, 30vw);
+    /* 44% rather than 52%: the name now starts one line lower, so the portrait
+       gives back the difference and keeps the hero's foot clear of the CTAs. */
+    height: min(44%, 30vw);
     margin: 0;
     position: absolute;
     /* bottoms out inside the wordmark: hair starts halfway down the letters,
-       keyed off the same clamp/font-size the wordmark uses */
-    top: calc(clamp(4.75rem, 10vh, 6.5rem) + min(21.5vw, 40vh) * 0.5);
+       keyed off the same offset/font-size the wordmark uses */
+    top: calc(var(--nav-clear) + 1.75rem + min(21.5vw, 40vh) * 0.5);
     inset-inline-start: 50%;
     translate: -50%;
   }
@@ -565,48 +578,35 @@
     padding: 0;
   }
 
-  .footLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-/* The three live builds, kept as the evidence line under the summary. */
-.work {
-  display: flex;
-  flex-wrap: wrap;
-  max-width: 36ch;
-  gap: 0.35rem 1.1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.work a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 32px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-muted-2);
-  text-decoration: none;
-  transition: color 0.18s var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
-}
-
-.work a span {
-  color: var(--color-accent);
-}
-
-.work a:hover {
-  color: var(--color-text);
-}
-
-.summary {
+  /* The foot's summary narrows once the foot becomes a row. */
+  .summary {
     max-width: min(34ch, 30vw);
+  }
+}
+
+/* Tablet portrait still uses the stacked hero, which runs taller than one
+   viewport at 768x1024 and cut both hero CTAs in half at the fold. Capping the
+   portrait pulls the foot back above 100svh without changing the composition. */
+@media (min-width: 48rem) and (max-width: 49.99rem) {
+  .portrait {
+    --portrait-w: min(74vw, 19rem);
+    width: var(--portrait-w);
+    margin-inline: calc(50vw - var(--portrait-w) / 2);
+  }
+}
+
+/* Phones: the portrait's head starts at the name's baseline instead of over the
+   middle of it, so the wordmark reads as a name rather than as fragments behind
+   the hair. */
+@media (max-width: 30rem) {
+  .portrait {
+    /* The head starts at the baseline instead of the middle of the name; the
+       portrait gives back the height it just added so the phone hero does not
+       grow. */
+    --portrait-w: min(78vw, 20rem);
+    width: var(--portrait-w);
+    margin-top: -6vw;
+    margin-inline: calc(50vw - var(--portrait-w) / 2);
   }
 }
 
