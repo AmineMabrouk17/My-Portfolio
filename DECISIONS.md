@@ -109,3 +109,51 @@
 **Why:** A recruiter reads the top of the page first. Leaving "Freelance" / "Available for freelance projects" up there while Contact offered full-time meant the page filtered itself out before the sentence that mattered was reached. `PRODUCT.md` had encoded "freelance-only, no open-job-search signals" as a hard constraint, so that stance was rewritten with the copy instead of left to contradict it.
 
 **Alternative considered:** Changing only the footer, treating the hero chip as a visual ornament — the chip is the first availability claim on the page, which is exactly the one a skimming recruiter registers.
+
+## 2026-12-01 — The wordmark keeps Latin letter order in Arabic
+
+**Decision:** `.letters` in `wordmark-hero.module.css` sets `direction: ltr; unicode-bidi: isolate;` so `AMINE` renders in Latin order under `<html dir="rtl">`; the rest of the page stays RTL.
+
+**Why:** The largest type on the page is a Latin proper name. Inheriting RTL from the document laid the letters out right-to-left and Arabic readers were shown the owner's name backwards (`ENIMA`), with the flex row also wrapping to a taller box.
+
+**Alternative considered:** Putting the direction on the inline span in `WordmarkHero.tsx` — the same visual result, but the rule belongs with the layout that depends on it, and the CSS module is where `.letters` already owns its animation and clipping.
+
+## 2026-12-01 — The hero reserves the floating nav band
+
+**Decision:** A `--nav-clear: 5.25rem` custom property on `.hero` (the fixed pill is 24px down and 52px tall) drives the meta line, the wordmark and the portrait at `min-width: 50rem`, so the identity line starts below the pill instead of behind it.
+
+**Why:** At 1024+ the meta line rendered at y 22–41 inside the nav band (24–76): the owner's name and role were partly visible either side of the pill and the availability claim — the sentence `DECISIONS.md` says a skimming recruiter reads first — was the hidden part.
+
+**Alternative considered:** Dropping the meta line at `lg` and carrying only the status chip in the hero foot; that loses the role and location from the first screen, which is the other half of the same first impression.
+
+## 2026-12-01 — Form focus is a ring, not only a border hue
+
+**Decision:** Contact inputs drop `outline-none` and add a `focus-visible` 2px ember outline at a 2px offset, keeping the documented border-colour and fill change for pointer focus. `DESIGN.md`'s Inputs rule now records the keyboard ring.
+
+**Why:** Focus signalled by border hue alone fails keyboard users who look away and colour-blind users who cannot separate Field Border from Kiln Ember. Every link and button on the page already carries a 2px ember ring; the one form the site converts with was the exception.
+
+**Alternative considered:** Leaving `DESIGN.md` untouched and shipping the ring anyway — that would have made the design authority wrong about the code, which is worse than a one-line doc edit.
+
+## 2026-12-01 — Touch sees project plates at full colour
+
+**Decision:** A `@media (hover: none)` rule in `globals.css` clears the 25% ink scrim and the 0.85 saturation on project screenshots; pointer devices keep the hover/focus reveal.
+
+**Why:** The scrim only cleared on `group-hover` / `group-focus-within`, neither of which exists on a phone, so all seven plates stayed dimmed on the exact surface where `PRODUCT.md` wants a visitor to reach a live URL fastest.
+
+**Alternative considered:** Dropping the scrim entirely and colour-grading the screenshots — that abandons the `DESIGN.md` project-plate recipe on desktop and touches seven images.
+
+## 2026-12-01 — The mobile menu is an opaque panel
+
+**Decision:** The mobile menu's fill moves out of the `max-lg:bg-[rgba(23,18,19,0.98)]` utility into the `.nav-menu` rule as an opaque `--color-surface` fill on a `--color-border-2` hairline.
+
+**Why:** The panel declared 98% opacity but the portrait and the wordmark read through it in both English and Arabic captures, and its edge was hard to find. An opaque surface is what `DESIGN.md` describes for the panel and cannot be lost to utility ordering.
+
+**Alternative considered:** Chasing the compositing cause inside the parent's `backdrop-blur` — the opaque fill removes the dependence on how the browser composites a child over a filtered backdrop.
+
+## 2026-12-01 — The tablet hero caps the portrait to keep the CTAs above the fold
+
+**Decision:** Between 48rem and 49.99rem the portrait is capped at `min(74vw, 19rem)`, which pulls the hero foot — and both CTAs — back above `100svh` at 768×1024.
+
+**Why:** At 768×1024 the stacked hero ran ~1100px tall, so "Discuss your project" and "See all 7 live projects" were cut in half by the fold and the primary action read as broken until the visitor scrolled.
+
+**Alternative considered:** Switching the composed desktop layout on at 768px — it fixes the fold too, but it also puts the small desktop-sized portrait on tablet portrait, which is the composition the stacked layout exists to avoid.

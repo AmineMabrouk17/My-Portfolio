@@ -255,12 +255,12 @@ Radii are consistent with size: the bigger the surface, the larger the radius. N
 
 ### Inputs / Fields
 - **Style:** warm white/4% fill, Field Border, 12px radius, 12px 16px, Chalk text, Graphite Deep placeholder.
-- **Focus:** border shifts to Kiln Ember and the fill rises to warm white/6%. No glow, no ring beyond the border.
+- **Focus:** border shifts to Kiln Ember and the fill rises to warm white/6%. Keyboard focus (`:focus-visible`) also carries the site-wide 2px ember ring at a 2px offset, so focus is never signalled by colour alone.
 - **Error:** the border stays ember and a 12px message sits under the field, wired with `aria-invalid` and `aria-describedby`.
 
 ### Navigation
 - **Style:** a floating pill, centered, 52px tall, max 720px wide, warm semi-transparent fill with a heavy backdrop blur and the floating-shell shadow. Wordmark "A M" at 14px/0.22em uppercase; links at 14px medium in Graphite, brightening to Chalk on hover; the contact CTA is the inverted Chalk pill with an arrow icon.
-- **Mobile:** below the `lg` breakpoint the links and language switcher collapse into a centered dropdown panel under the pill — 98% opaque warm dark, 16px radius, 220px minimum width.
+- **Mobile:** below the `lg` breakpoint the links and language switcher collapse into a centered dropdown panel under the pill — an opaque Bench Slate panel on a Hairline Strong border, 16px radius, 220px minimum width. Nothing behind it reads through.
 
 ### Section Header (signature)
 The recurring opening of every section, and the thing that most makes the page feel authored: a mono 12px label tracked at 0.16em (`01 / ABOUT`), a 46px headline with the section's `h2` animated word by word under a mask, and a muted sub-line at 16px capped near 60ch. It appears seven times and must not be reinvented per section.
