@@ -194,10 +194,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             className="project-shot absolute inset-0 h-full w-full object-cover saturate-[.85] transition duration-300 group-hover:saturate-100"
           />
           {/* Warm scrim keeps foreign app palettes inside the room at rest;
-              full colour is the hover/focus reward. */}
+              full colour is the hover/focus reward — and the resting state on
+              touch, where there is no hover (see the `hover: none` rule in
+              globals.css). */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[var(--color-bg)]/25 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
+            className="project-scrim pointer-events-none absolute inset-0 bg-[var(--color-bg)]/25 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0"
           />
         </div>
 

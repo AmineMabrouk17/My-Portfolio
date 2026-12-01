@@ -543,6 +543,12 @@ html.js .project-shot[data-loaded="true"] {
   .nav-menu {
     display: flex;
     transform-origin: top center;
+    /* An opaque panel, not a translucent one: the fill lives here rather than in
+       a utility class so it cannot be dropped or overridden, and the portrait
+       never reads through the open menu. Surface + hairline is the documented
+       panel recipe. */
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-2);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px) scale(0.97);
@@ -587,6 +593,20 @@ html[dir="rtl"] .lang-menu {
     opacity 160ms var(--ease-out),
     transform 160ms var(--ease-out),
     visibility 0s;
+}
+
+/* Touch has no hover, so the project plate's scrim and 0.85 saturation must not
+   be the resting state: on a phone the screenshot is the fastest way to judge
+   the work and it was the one surface left muted. Pointer devices keep the
+   hover/focus reveal. */
+@media (hover: none) {
+  .project-shot {
+    filter: saturate(1);
+  }
+
+  .project-scrim {
+    opacity: 0;
+  }
 }
 
 /* Reduced motion: keep the state change legible, drop the travel. */
