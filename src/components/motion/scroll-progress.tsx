@@ -1,128 +1,83 @@
 "use client";
-// beui.dev/components/motion/scroll-animation
 
-import {
-  type MotionValue,
-  motion,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
-
-import { useSmoothScroll } from "@/components/motion/smooth-scroll";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-// Soft follow so the indicator trails the scroll smoothly instead of snapping;
-// looser than the UI springs in lib/ease.ts on purpose.
-const PROGRESS_SPRING = { stiffness: 120, damping: 30, mass: 0.6 };
-
-type CommonProps = {
-  /** Override the scroll source. Defaults to the page via useSmoothScroll. */
-  progress?: MotionValue<number>;
-  /** Spring-smooth the value. Disabled automatically under reduced motion. */
-  spring?: boolean;
+export interface ScrollProgressProps {
   className?: string;
-};
-
-export interface ScrollProgressBarProps extends CommonProps {
-  variant?: "bar";
-  position?: "top" | "bottom";
   /** Bar thickness in px. */
   height?: number;
-  /** Position the bar with `fixed` (page) or `absolute` (embedded). */
+  position?: "top" | "bottom";
   fixed?: boolean;
+  /** Follow the scroll with a short spring instead of snapping. */
+  spring?: boolean;
 }
 
-export interface ScrollProgressCircleProps extends CommonProps {
-  variant: "circle";
-  /** Diameter in px. */
-  size?: number;
-  /** Stroke width in px. */
-  thickness?: number;
-}
-
-export type ScrollProgressProps =
-  | ScrollProgressBarProps
-  | ScrollProgressCircleProps;
-
-function useProgressValue(source: MotionValue<number> | undefined, spring: boolean) {
-  const reduce = useReducedMotion();
-  const fallback = useSmoothScroll().progress;
-  const raw = source ?? fallback;
-  const smoothed = useSpring(raw, PROGRESS_SPRING);
-  return spring && !reduce ? smoothed : raw;
-}
-
-export function ScrollProgress(props: ScrollProgressProps) {
-  if (props.variant === "circle") return <ScrollProgressCircle {...props} />;
-  return <ScrollProgressBar {...props} />;
-}
-
-function ScrollProgressBar({
-  progress,
-  spring = true,
-  position = "top",
-  height = 2,
-  fixed = true,
+/**
+ * The reading-progress hairline.
+ *
+ * Written against the platform rather than a motion library: this component is
+ * mounted in the root layout, so importing `motion/react` here dragged the whole
+ * animation runtime into the initial bundle for a two-pixel bar. The transform
+ * is written straight to the node on a rAF that stops as soon as it settles.
+ */
+export function ScrollProgress({
   className,
-}: ScrollProgressBarProps) {
-  const value = useProgressValue(progress, spring);
+  height = 2,
+  position = "top",
+  fixed = true,
+  spring = true,
+}: ScrollProgressProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let target = 0;
+    let value = 0;
+    let frame = 0;
+
+    const read = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      el.style.transform = `scaleX(${reduce ? target : value})`;
+      if (!frame && !reduce) frame = requestAnimationFrame(tick);
+    };
+
+    const tick = () => {
+      frame = 0;
+      value += (target - value) * 0.18;
+      if (Math.abs(target - value) < 0.001) value = target;
+      el.style.transform = `scaleX(${value})`;
+      if (value !== target) frame = requestAnimationFrame(tick);
+    };
+
+    read();
+    value = target;
+    el.style.transform = `scaleX(${value})`;
+
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, [spring]);
+
   return (
-    <motion.div
-      aria-hidden
-      style={{ height, scaleX: value }}
+    <div
+      ref={ref}
+      aria-hidden="true"
       className={cn(
         "inset-x-0 z-50 origin-left bg-foreground rtl:origin-right",
         fixed ? "fixed" : "absolute",
         position === "top" ? "top-0" : "bottom-0",
         className,
       )}
+      style={{ height, transform: "scaleX(0)" }}
     />
-  );
-}
-
-function ScrollProgressCircle({
-  progress,
-  spring = true,
-  size = 40,
-  thickness = 3,
-  className,
-}: ScrollProgressCircleProps) {
-  const value = useProgressValue(progress, spring);
-  const radius = (size - thickness) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = useTransform(value, (v) => circumference * (1 - v));
-
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      role="presentation"
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      className={cn("text-foreground", className)}
-    >
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        strokeWidth={thickness}
-        className="stroke-current opacity-15"
-      />
-      <motion.circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        strokeWidth={thickness}
-        strokeLinecap="round"
-        className="stroke-current"
-        strokeDasharray={circumference}
-        style={{ strokeDashoffset: offset }}
-        transform={`rotate(-90 ${size / 2} ${size / 2})`}
-      />
-    </svg>
   );
 }

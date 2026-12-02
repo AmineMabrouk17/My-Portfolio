@@ -18,12 +18,18 @@ const instrument = Instrument_Sans({
 // The machine voice: section numbers, tags and metadata.
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
+  // Annotative only (labels, tags, metadata). Preloading it competed with the
+  // hero image and the face that carries the headline; it can swap in.
+  preload: false,
   variable: "--font-jetbrains",
 });
 
-// Arabic is a first-class locale: a body face, not a display face.
+// Arabic is a first-class locale: a body face, not a display face. It is not
+// preloaded because English and French never use it, and 140 KB of Arabic
+// glyphs on the critical path was starving the hero image.
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
+  preload: false,
   weight: ["400", "500", "600", "700"],
   variable: "--font-arabic",
 });
