@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import { gsap, Observer } from "@/lib/gsap";
+import { useSyncExternalStore } from "react";
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeReduced = (cb: () => void) => {
@@ -17,61 +16,15 @@ export interface MarqueeProps {
   className?: string;
 }
 
+/**
+ * A looping line of words.
+ *
+ * CSS drives it (`data-marquee` in globals.css): two identical halves on one
+ * track, translated -50% on a keyframe, so the wrap is seamless. It used to be
+ * two infinite GSAP tweens plus a wheel/touch observer, which kept a ticker
+ * running on every frame — the single largest main-thread cost on a phone.
+ */
 export default function Marquee({ rows, className }: MarqueeProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const reducedRef = useRef(false);
-
-  useEffect(() => {
-    reducedRef.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-  }, []);
-
-  useEffect(() => {
-    if (reducedRef.current) return;
-    const rowEls = Array.from(
-      containerRef.current?.querySelectorAll<HTMLElement>("[data-marquee-row]") ??
-        [],
-    );
-    if (rowEls.length === 0) return;
-
-    const baseSigns = rowEls.map((_, i) => (i % 2 === 0 ? 1 : -1));
-    const tweens = rowEls.map((row, i) =>
-      gsap.to(row, {
-        xPercent: -50 * baseSigns[i],
-        repeat: -1,
-        duration: 180,
-        ease: "none",
-      }),
-    );
-
-    let observer: ReturnType<typeof Observer.create> | null = null;
-    observer = Observer.create({
-      type: "wheel,touch",
-      onUp: () => {
-        // Scrolling up: run forward (base direction)
-        gsap.to(tweens, {
-          timeScale: (index: number) => baseSigns[index],
-          duration: 0.3,
-          overwrite: true,
-        });
-      },
-      onDown: () => {
-        // Scrolling down: reverse every row
-        gsap.to(tweens, {
-          timeScale: (index: number) => -baseSigns[index],
-          duration: 0.3,
-          overwrite: true,
-        });
-      },
-    });
-
-    return () => {
-      tweens.forEach((tw) => tw.kill());
-      observer?.kill();
-    };
-  }, []);
-
   // Client-only preference, resolved after hydration so server and client
   // render the same markup.
   const prefersReducedMotion = useSyncExternalStore(
@@ -80,10 +33,9 @@ export default function Marquee({ rows, className }: MarqueeProps) {
     getReducedServer
   );
 
-  // Build one wide "half" per row by repeating the phrase set enough times so
-  // it is always much wider than any viewport. Each track duplicates this
-  // identical half so the -50% wrap is seamless: nothing pops at the edges.
-  const REPEATS = 6;
+  // One half must stay wider than the viewport at any width; three repeats of
+  // a real phrase set clears 1920 comfortably, where six cost the DOM 600 nodes.
+  const REPEATS = 3;
 
   function buildHalf(items: string[]) {
     const half: string[] = [];
@@ -95,7 +47,7 @@ export default function Marquee({ rows, className }: MarqueeProps) {
 
   if (prefersReducedMotion) {
     return (
-      <div ref={containerRef} className={className}>
+      <div className={className}>
         {rows.map((items, r) => (
           <div key={r} className="overflow-hidden py-2">
             <p className="text-center text-sm text-[var(--color-muted)]">
@@ -108,7 +60,7 @@ export default function Marquee({ rows, className }: MarqueeProps) {
   }
 
   return (
-    <div ref={containerRef} className={className}>
+    <div className={className}>
       {/* The visual rows are aria-hidden because they repeat; the words are
           still available once, as text, for assistive tech. */}
       <p className="sr-only">{rows.flat().join(" · ")}</p>
@@ -116,7 +68,7 @@ export default function Marquee({ rows, className }: MarqueeProps) {
         const half = buildHalf(items);
         return (
           <div key={r} aria-hidden="true" className="overflow-hidden py-2">
-            <div data-marquee-row className="flex w-max">
+            <div data-marquee className="flex w-max">
               {[half, half].map((group, gi) =>
                 group.map((text, itemIdx) => (
                   <span
