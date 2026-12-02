@@ -4,7 +4,10 @@
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* `minmax(0, 1fr)`, not `1fr`: the two label columns are nowrap, and their
+     min-content width would otherwise push the whole grid past the viewport at
+     phone widths — which clipped the centred meta line in Arabic and French. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
     "meta meta"
     "wordmark wordmark"
@@ -246,7 +249,9 @@
   z-index: 3;
   justify-self: center;
   width: var(--portrait-w);
-  margin: -20vw calc(50vw - var(--portrait-w) / 2) 0;
+  /* Only the rise is a margin: the grid area already centres the portrait, and
+     a `margin-inline` calc here fought it (and read the wrong side under RTL). */
+  margin: -20vw 0 0;
   transform-origin: 50% 100%;
   will-change: transform;
   animation: avatarRise 1s var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) 0.12s backwards;
@@ -265,6 +270,7 @@
   position: relative;
   z-index: 6;
   margin: 0;
+  min-width: 0;
   padding: 1.5rem var(--gutter, 2rem) 0;
   list-style: none;
   white-space: nowrap;
@@ -538,7 +544,10 @@
     /* bottoms out inside the wordmark: hair starts halfway down the letters,
        keyed off the same offset/font-size the wordmark uses */
     top: calc(var(--nav-clear) + 1.75rem + min(21.5vw, 40vh) * 0.5);
-    inset-inline-start: 50%;
+    /* Physical, not logical: the wordmark is centred physically, while
+       `inset-inline-start` resolves to `right` under dir="rtl" and slid the
+       portrait a quarter of the page off the middle of the name in Arabic. */
+    left: 50%;
     translate: -50%;
   }
 
@@ -591,7 +600,6 @@
   .portrait {
     --portrait-w: min(74vw, 19rem);
     width: var(--portrait-w);
-    margin-inline: calc(50vw - var(--portrait-w) / 2);
   }
 }
 
@@ -602,11 +610,10 @@
   .portrait {
     /* The head starts at the baseline instead of the middle of the name; the
        portrait gives back the height it just added so the phone hero does not
-       grow. */
+       grow. Centring is the grid area's job. */
     --portrait-w: min(78vw, 20rem);
     width: var(--portrait-w);
     margin-top: -6vw;
-    margin-inline: calc(50vw - var(--portrait-w) / 2);
   }
 }
 
@@ -691,10 +698,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Static strip, one row. It is pinned above the fold at desktop widths, so a
+     wrapped second row would grow upward over the hero's two actions; the
+     stacked hero below 50rem opts back into wrapping, where it is in flow. */
   .tickerTrack {
     animation: none;
-    flex-wrap: wrap;
-    width: auto;
+    flex-wrap: nowrap;
+    width: max-content;
   }
 
   .glow,
@@ -728,6 +738,16 @@
   .foot,
   .status i {
     animation: none;
+  }
+}
+
+/* Reduced motion, stacked hero: the strip is in flow there, so it may wrap onto
+   a second row without covering anything. Above 50rem it is pinned to the foot
+   of the section, where a wrapped row would grow upward over the two actions. */
+@media (max-width: 49.99rem) and (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    flex-wrap: wrap;
+    width: auto;
   }
 }
 

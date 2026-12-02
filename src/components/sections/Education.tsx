@@ -41,7 +41,7 @@ export default function Education() {
         <div className="flex flex-col gap-[18px] max-w-[760px]">
           {education.map((edu, i) => (
             <ScrollReveal key={edu.titleKey} delay={i * 80}>
-              <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[18px] p-7 transition-all duration-300 hover:border-[var(--color-border-2)]">
+              <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[18px] p-7 transition-[border-color,background-color] duration-300 hover:border-[var(--color-border-2)]">
                 <div className="text-[var(--color-accent)] text-sm font-medium mb-1.5">
                   {t(edu.schoolKey)}
                 </div>

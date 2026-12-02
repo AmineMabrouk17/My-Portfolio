@@ -38,14 +38,18 @@ export default function About() {
           </div>
         </ScrollReveal>
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
-          <ScrollReveal>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+          <ScrollReveal className="min-w-0">
             <p className="max-w-[62ch] text-[16px] leading-[1.7] text-[var(--color-muted)]">
               {t("about.bio")}
             </p>
           </ScrollReveal>
 
-          <ScrollReveal delay={80}>
+          {/* The marquee row is `w-max` by design. Without `min-w-0` the single
+              mobile column sizes itself to that row (11k–16k px), which also
+              stretches the sibling cell, and the reveal observer never sees 12%
+              of either one — leaving both invisible on every phone and tablet. */}
+          <ScrollReveal delay={80} className="min-w-0">
             <Marquee rows={[words]} />
           </ScrollReveal>
         </div>

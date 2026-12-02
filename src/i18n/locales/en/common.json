@@ -16,10 +16,9 @@
     "tag": "Open to remote full-time & freelance · Tunis · UTC+1",
     "headline": "I built an Arabic exam bot, a Stripe storefront, and an AI finance dashboard,",
     "headlineAccent": "end to end.",
-    "portraitAlt": "Portrait of Amine Mabrouk, lit from the side against the dark room.",
     "role": "Full Stack Developer — Angular · Laravel · Next.js · Python",
     "cta1": "Discuss your project",
-    "cta2": "See all 7 live projects",
+    "cta2": "See all 7 projects",
     "portraitAlt": "Portrait of Amine Mabrouk, lit from one side against a warm dark background"
   },
   "wordmark": {
@@ -95,7 +94,7 @@
   },
   "proj": {
     "num": "04 / PROJECTS",
-    "h2": "Things I'm building.",
+    "h2": "Things I've shipped.",
     "sub": "Seven projects — web platforms and Telegram bots. Every card carries the case study, the stack, and a live link or a way to ask about it.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · D1 Database",
