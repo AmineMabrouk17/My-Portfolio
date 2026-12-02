@@ -197,3 +197,71 @@
 **Why:** Arabic is a joined script, and CSS tracking pulls the joins apart. The site was applying 0.12–0.18em to every mono eyebrow, meta line, chip and ticker item, so the locale the product calls first-class read as disconnected letters on every screen.
 
 **Alternative considered:** Hand-clearing tracking per component — a dozen places to forget; the RTL rule covers the registers and leaves the Latin marks an explicit opt-out.
+
+## 2026-12-02 — The CV is generated from the site's content, not stored as a file
+
+**Decision:** The CV is built at request-build time by `buildCvDocument(locale)` from the same locale dictionaries and the same `src/content/site.ts` catalogs that render the site, then rendered to PDF by `src/lib/cv/pdf.ts`. It is served from a statically generated `/api/cv/[locale]` route with filenames `Amine_Mabrouk_CV_EN.pdf` / `Amine_Mabrouk_CV_FR.pdf`.
+
+**Why:** A checked-in PDF drifts from the site on the first content edit, and the brief requires an edit to a content entry to change the CV. Keeping one typed catalog plus the existing i18n JSON as the only inputs means a project, job or skill cannot appear in one place and not the other; a font-free, single-column A4 layout keeps the text selectable and ATS-friendly.
+
+**Alternative considered:** Committing two PDFs and regenerating them by hand — no test can prove they match the site, and the French file quietly rots. `@react-pdf/renderer` was also considered; `pdf-lib` avoids a second React renderer in the server bundle and keeps the dependency to one package.
+
+## 2026-12-02 — CV-only labels live in the `cv` namespace
+
+**Decision:** The translated strings only the CV needs (section headings, prepared/error states) live under a new additive `cv` key in each locale dictionary; Arabic gets the UI strings but no PDF.
+
+**Why:** The site's headings are decorative ("03 / EXPERIENCE"), while an ATS CV needs "Experience". Reusing them would put the numbering in the PDF; adding a new top-level key touches no existing translation.
+
+**Alternative considered:** A separate `cv.json` per locale — it splits one content source into two files and makes missing-key fallback harder to reason about.
+
+## 2026-12-02 — Missing translations fall back to English and warn
+
+**Decision:** `buildCvDocument` resolves each key against the requested locale, then English, and reports a warning through `onMissing` (default `console.warn`) instead of throwing. Because the route is prerendered, the warnings surface during `next build`.
+
+**Why:** A half-translated locale should still produce a usable CV. Throwing would turn a missing string into a 500 on the download button.
+
+## 2026-12-02 — Content arrays are extracted into `src/content/site.ts`
+
+**Decision:** The skill groups, project catalog, jobs and contact details moved out of `Skills.tsx`, `Projects.tsx`, `Experience.tsx`, `Contact.tsx` and `Footer.tsx` into one typed module; the components project those catalogs into their existing shapes.
+
+**Why:** The CV needs the stack tags, links and companies that were only in JSX. Duplicating them would create a second source that silently diverges.
+
+## 2026-12-02 — Tests run on Vitest with persisted content seams
+
+**Decision:** `vitest` runs the generator tests; `buildCvDocument` accepts injected dictionaries and an `onMissing` callback, and tests extract text from the real PDF with `unpdf`.
+
+**Why:** The brief asks for both a data-change test and output tests in two locales. Parsing the actual PDF proves the accents and selectable text survive the renderer, not just the document model.
+
+**Alternative considered:** Asserting on raw PDF bytes — pdf-lib output is not stable enough for string matching, and it would not catch an encoding regression.
+
+## 2026-12-02 — One typed content layer feeds both the site and the CV
+
+**Decision:** Non-translatable content (skill groups, project slugs/tags/links/screenshots, jobs, contact details, site URL) lives in `src/content/site.ts`; every section imports it, and the CV generator reads the same arrays plus the locale dictionaries.
+
+**Why:** The CV has to change whenever the site content changes, so a second copy of the project list or stack tags would drift on the first edit. Translating copy stays in `src/i18n/locales/*/common.json`, where the UI already reads it.
+
+**Alternative considered:** Generating the CV from the rendered DOM — the CV needs fields the UI hides (language levels, a plain ATS heading per section), and scraping would bind the PDF to markup changes.
+
+## 2026-12-02 — CV PDFs render with pdf-lib, not a browser engine
+
+**Decision:** `src/lib/cv/pdf.ts` lays out a single-column A4 document with `pdf-lib` and the standard Helvetica faces; the route returns the rendered bytes.
+
+**Why:** It is one dependency, works in the Node runtime on Vercel, keeps text selectable and ATS-readable, and WinAnsi covers every French accent the dictionaries use. A headless-browser or React-reconciler renderer would add a heavier runtime and its own Next-compatibility risk for a one-page document we can measure ourselves.
+
+## 2026-12-02 — CV routes are prerendered per locale
+
+**Decision:** `/api/cv/[locale]` sets `dynamic = "force-static"` and exports `generateStaticParams()` for `en` and `fr`.
+
+**Why:** The document depends only on build-time content, so prerendering removes PDF work from the request path and guarantees the file matches the deployed site. A content edit re-emits the PDF on the next deploy; the dev server still re-renders on change.
+
+## 2026-12-02 — CV-only copy gets its own `cv` namespace
+
+**Decision:** Section headings and language levels live under `cv.doc` in each locale dictionary; the button copy lives under `cv.*`.
+
+**Why:** An ATS-friendly CV wants plain headings ("Experience", "Compétences"), not the site's numbered decorative ones ("03 / EXPERIENCE"). Keeping them separate avoids contorting the site's design copy while still using one dictionary per locale.
+
+## 2026-12-02 — CV tests run in vitest and read the PDF with unpdf
+
+**Decision:** `src/content/cv.test.ts` asserts the document model in both locales and extracts the rendered PDF text with `unpdf`, a dev-only dependency.
+
+**Why:** The requirement is that the *generator output* contains the fields, not just the intermediate model; extracting real PDF text catches encoding and layout regressions (French accents included) that a model-only assertion would miss.

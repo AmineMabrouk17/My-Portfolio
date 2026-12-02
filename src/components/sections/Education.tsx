@@ -8,7 +8,7 @@ const education = [
   {
     schoolKey: "edu.school",
     titleKey: "edu.degree.title",
-    date: "2020 – 2025",
+    dateKey: "edu.date",
     programKey: "edu.degree.program",
     descKey: "edu.degree.desc",
   },
@@ -49,7 +49,7 @@ export default function Education() {
                   {t(edu.titleKey)}
                 </h3>
                 <div className="mb-3 font-mono text-[12px] font-medium tracking-[0.02em] text-[var(--color-muted-2)]">
-                  <bdi>{edu.date}</bdi> · {t(edu.programKey)}
+                  <bdi>{t(edu.dateKey)}</bdi> · {t(edu.programKey)}
                 </div>
                 <p className="text-[16px] leading-[1.7] text-[var(--color-muted)]">
                   {t(edu.descKey)}

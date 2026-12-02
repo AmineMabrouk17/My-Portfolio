@@ -226,5 +226,28 @@
   },
   "strip": {
     "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 اختباراً|GameStore TN · RTL|BudgetIQ · Gemini|SaletBot · العربية أولاً|Nouara · Angular + Laravel"
+  },
+  "cv": {
+    "download": "تحميل السيرة الذاتية",
+    "menu": "تحميل السيرة الذاتية",
+    "short": "CV",
+    "choose": "اختر لغة السيرة الذاتية",
+    "preparing": "جارٍ التحضير…",
+    "error": "تعذّر تحضير السيرة الذاتية. أعد المحاولة.",
+    "retry": "إعادة المحاولة",
+    "en": "الإنجليزية",
+    "fr": "الفرنسية",
+    "doc": {
+      "experience": "الخبرة",
+      "projects": "مشاريع مختارة",
+      "skills": "المهارات",
+      "education": "التعليم",
+      "languages": "اللغات",
+      "languagesList": [
+        { "name": "العربية", "level": "اللغة الأم" },
+        { "name": "الفرنسية", "level": "بطلاقة" },
+        { "name": "الإنجليزية", "level": "احترافية" }
+      ]
+    }
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useI18n } from "@/i18n/I18nContext";
+import { contact } from "@/content/site";
 
 export default function Footer() {
   const { t } = useI18n();
@@ -20,13 +21,13 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center gap-1">
             <a
-              href="mailto:amx72001@gmail.com"
+              href={`mailto:${contact.email}`}
               className="inline-flex min-h-[44px] items-center px-2 text-[14px] text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
             >
               <bdi>amx72001@gmail.com</bdi>
             </a>
             <a
-              href="https://github.com/AmineMabrouk17"
+              href={contact.github}
               target="_blank"
               rel="noopener"
               className="inline-flex min-h-[44px] items-center px-2 text-[14px] text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
@@ -34,7 +35,7 @@ export default function Footer() {
               GitHub
             </a>
             <a
-              href="https://www.linkedin.com/in/amine-mabrouk"
+              href={contact.linkedin}
               target="_blank"
               rel="noopener"
               className="inline-flex min-h-[44px] items-center px-2 text-[14px] text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"

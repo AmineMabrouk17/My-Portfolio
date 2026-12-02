@@ -4,25 +4,21 @@ import { useRef, useState, useEffect } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./experience.module.css";
 import { AnimatedText } from "@/components/motion/animated-text";
+import { jobs as jobCatalog } from "@/content/site";
 
-const jobs = [
-  {
-    company: "Infraway",
-    titleKey: "exp.job1.title",
-    dateKey: "exp.job1.date",
-    descKey: "exp.job1.desc",
-    bullets: ["exp.job1.b1", "exp.job1.b2", "exp.job1.b3"],
-    tech: ["Angular", "Laravel", "PHP", "TypeScript", "REST APIs", "Git"],
-  },
-  {
-    company: "Infraway",
-    titleKey: "exp.job2.title",
-    dateKey: "exp.job2.date",
-    descKey: "exp.job2.desc",
-    bullets: ["exp.job2.b1", "exp.job2.b2", "exp.job2.b3"],
-    tech: ["Python", "Flask", "MySQL", "Grafana", "REST APIs"],
-  },
-];
+// Projection of the shared job catalog; the CV reads the same entries.
+const jobs = jobCatalog.map((job) => ({
+  company: job.company,
+  titleKey: `exp.${job.id}.title`,
+  dateKey: `exp.${job.id}.date`,
+  descKey: `exp.${job.id}.desc`,
+  bullets: [
+    `exp.${job.id}.b1`,
+    `exp.${job.id}.b2`,
+    `exp.${job.id}.b3`,
+  ],
+  tech: [...job.tech],
+}));
 
 function SectionHeading({ t }: { t: (key: string) => string }) {
   return (
