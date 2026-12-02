@@ -6,6 +6,7 @@ import { AnimatedText } from "@/components/motion/animated-text";
 import { useEffect, useRef, useState } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import s from "./projects.module.css";
+import { projects as projectCatalog } from "@/content/site";
 
 type CaseStudy = { problem: string; solution: string; result: string };
 
@@ -20,74 +21,23 @@ interface Project {
   screenshot: string;
 }
 
-// One ordered list, one representation: the case-study card is the portfolio.
-const projects: Project[] = [
-  {
-    slug: "crypto",
-    subKey: "proj.crypto.sub",
-    titleKey: "proj.crypto.title",
-    caseStudy: { problem: "proj.crypto.problem", solution: "proj.crypto.solution", result: "proj.crypto.result" },
-    tags: ["Next.js", "TypeScript", "Binance WebSocket", "Yahoo Finance", "SWR", "Gemini API", "Groq", "Turborepo"],
-    link: "https://crypto-stocks-web-taupe.vercel.app",
-    source: "https://github.com/AmineMabrouk17/crypto-stocks",
-    screenshot: "/projects/crypto-stocks/hero-dashboard.webp",
+// One ordered list, one representation: the card and the CV both read the
+// catalog in `src/content/site.ts`, so a project cannot exist in one and not
+// the other.
+const projects: Project[] = projectCatalog.map((project) => ({
+  slug: project.slug,
+  titleKey: `proj.${project.slug}.title`,
+  subKey: `proj.${project.slug}.sub`,
+  caseStudy: {
+    problem: `proj.${project.slug}.problem`,
+    solution: `proj.${project.slug}.solution`,
+    result: `proj.${project.slug}.result`,
   },
-  {
-    slug: "castcue",
-    subKey: "proj.castcue.sub",
-    titleKey: "proj.castcue.title",
-    caseStudy: { problem: "proj.castcue.problem", solution: "proj.castcue.solution", result: "proj.castcue.result" },
-    tags: ["Next.js", "React 19", "TypeScript", "Cloudflare Workers", "Cloudflare D1", "Better Auth", "HeroUI"],
-    link: "https://cast-cue.cast-cue.workers.dev",
-    source: "https://github.com/AmineMabrouk17/Cast-Cue",
-    screenshot: "/projects/castncue.webp",
-  },
-  {
-    slug: "gamestore",
-    subKey: "proj.gamestore.sub",
-    titleKey: "proj.gamestore.title",
-    caseStudy: { problem: "proj.gamestore.problem", solution: "proj.gamestore.solution", result: "proj.gamestore.result" },
-    tags: ["Next.js", "React 19", "TypeScript", "Cloudflare Workers", "Cloudflare D1", "next-intl", "Tailwind CSS", "Framer Motion"],
-    link: "https://gamestore-tn.cast-cue.workers.dev",
-    source: "https://github.com/AmineMabrouk17/GameStore-TN",
-    screenshot: "/projects/gamestore.webp",
-  },
-  {
-    slug: "budgetiq",
-    subKey: "proj.budgetiq.sub",
-    titleKey: "proj.budgetiq.title",
-    caseStudy: { problem: "proj.budgetiq.problem", solution: "proj.budgetiq.solution", result: "proj.budgetiq.result" },
-    tags: ["Next.js", "TypeScript", "Supabase", "Gemini AI", "Tailwind CSS", "DaisyUI", "Recharts"],
-    link: "https://budgetiq-two.vercel.app",
-    source: "https://github.com/AmineMabrouk17/BudgetIQ",
-    screenshot: "/projects/budgetiq.webp",
-  },
-  {
-    slug: "rakt3adi",
-    subKey: "proj.rakt3adi.sub",
-    titleKey: "proj.rakt3adi.title",
-    caseStudy: { problem: "proj.rakt3adi.problem", solution: "proj.rakt3adi.solution", result: "proj.rakt3adi.result" },
-    tags: ["Python", "python-telegram-bot", "Gemini API", "PyMuPDF", "SQLite", "Systemd", "pytest", "GitHub Actions"],
-    screenshot: "/projects/rakt3adi.webp",
-  },
-  {
-    slug: "saletbot",
-    subKey: "proj.saletbot.sub",
-    titleKey: "proj.saletbot.title",
-    caseStudy: { problem: "proj.saletbot.problem", solution: "proj.saletbot.solution", result: "proj.saletbot.result" },
-    tags: ["Python", "python-telegram-bot", "Gemini API", "SQLite", "Pillow", "APScheduler"],
-    screenshot: "/projects/saletbot.webp",
-  },
-  {
-    slug: "smartpaste",
-    subKey: "proj.smartpaste.sub",
-    titleKey: "proj.smartpaste.title",
-    caseStudy: { problem: "proj.smartpaste.problem", solution: "proj.smartpaste.solution", result: "proj.smartpaste.result" },
-    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Row-Level Security", "react-markdown"],
-    link: "https://smart-paste-notebook.vercel.app",
-    screenshot: "/projects/smart-paste.webp",
-  },
-];
+  tags: [...project.tags],
+  link: project.link,
+  source: project.source,
+  screenshot: project.screenshot,
+}));
 
 function CaseStudyDrawer({
   caseStudy,

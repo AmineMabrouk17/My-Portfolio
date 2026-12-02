@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import LanguageSwitcher from "./LanguageSwitcher";
+import DownloadCv from "@/components/ui/DownloadCv";
 
 export default function Navbar() {
   const { t } = useI18n();
@@ -95,6 +96,7 @@ export default function Navbar() {
               {t(link.key)}
             </a>
           ))}
+          <DownloadCv />
           <LanguageSwitcher />
         </div>
 

@@ -226,5 +226,28 @@
   },
   "strip": {
     "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 tests|GameStore TN · RTL|BudgetIQ · Gemini|SaletBot · arabe d'abord|Nouara · Angular + Laravel"
+  },
+  "cv": {
+    "download": "Télécharger le CV",
+    "menu": "Télécharger le CV",
+    "short": "CV",
+    "choose": "Choisir la langue du CV",
+    "preparing": "Préparation…",
+    "error": "Le CV n'a pas pu être préparé. Réessayez.",
+    "retry": "Réessayer",
+    "en": "Anglais",
+    "fr": "Français",
+    "doc": {
+      "experience": "Expérience",
+      "projects": "Projets sélectionnés",
+      "skills": "Compétences",
+      "education": "Formation",
+      "languages": "Langues",
+      "languagesList": [
+        { "name": "Arabe", "level": "Langue maternelle" },
+        { "name": "Français", "level": "Courant" },
+        { "name": "Anglais", "level": "Professionnel" }
+      ]
+    }
   }
 }

@@ -656,7 +656,8 @@ html.js .project-shot[data-loaded="true"] {
 }
 
 /* Language disclosure — same recipe, anchored to its trigger. */
-.lang-menu {
+.lang-menu,
+.cv-menu {
   transform-origin: top right;
   opacity: 0;
   visibility: hidden;
@@ -667,11 +668,13 @@ html.js .project-shot[data-loaded="true"] {
     visibility 0s linear 160ms;
 }
 
-html[dir="rtl"] .lang-menu {
+html[dir="rtl"] .lang-menu,
+html[dir="rtl"] .cv-menu {
   transform-origin: top left;
 }
 
-.lang-menu[data-open="true"] {
+.lang-menu[data-open="true"],
+.cv-menu[data-open="true"] {
   opacity: 1;
   visibility: visible;
   transform: translateY(0) scale(1);
@@ -705,7 +708,9 @@ html[dir="rtl"] .lang-menu {
   .back-to-top,
   .back-to-top[data-visible="true"],
   .lang-menu,
-  .lang-menu[data-open="true"] {
+  .cv-menu,
+  .lang-menu[data-open="true"],
+  .cv-menu[data-open="true"] {
     scale: none;
     translate: none;
     transform: none;

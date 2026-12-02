@@ -38,45 +38,15 @@ import { TbApi, TbSettings } from "react-icons/tb";
 import { useI18n } from "@/i18n/I18nContext";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { AnimatedText } from "@/components/motion/animated-text";
+import { skillGroups } from "@/content/site";
 
-const skills = [
-  {
-    icon: "window",
-    titleKey: "skills.frontend",
-    evidenceKey: "skills.evidence.frontend",
-    tags: ["Angular", "Next.js", "React", "TypeScript", "Tailwind CSS", "HeroUI"],
-  },
-  {
-    icon: "server",
-    titleKey: "skills.backend",
-    evidenceKey: "skills.evidence.backend",
-    tags: ["Rust", "Tokio", "Python", "Laravel", "Node.js", "REST APIs", "Better Auth", "Telegram Bot API"],
-  },
-  {
-    icon: "database",
-    titleKey: "skills.databases",
-    evidenceKey: "skills.evidence.databases",
-    tags: ["PostgreSQL", "Supabase", "Cloudflare D1", "Upstash Redis", "MySQL", "SQLite"],
-  },
-  {
-    icon: "infinity",
-    titleKey: "skills.devops",
-    evidenceKey: "skills.evidence.devops",
-    tags: ["Cloudflare Workers", "Docker", "GitHub Actions", "systemd", "pnpm", "Turborepo"],
-  },
-  {
-    icon: "cpu",
-    titleKey: "skills.ai",
-    evidenceKey: "skills.evidence.ai",
-    tags: ["Gemini", "OpenRouter", "NVIDIA NIM", "Zod"],
-  },
-  {
-    icon: "shield",
-    titleKey: "skills.testing",
-    evidenceKey: "skills.evidence.testing",
-    tags: ["pytest", "Vitest", "Playwright", "ESLint", "Pyright"],
-  },
-];
+// Projection of the one content catalog; the CV reads the same array.
+const skills = skillGroups.map((group) => ({
+  icon: group.icon,
+  titleKey: `skills.${group.id}`,
+  evidenceKey: `skills.evidence.${group.id}`,
+  tags: [...group.tags],
+}));
 
 const techIcons: Record<string, IconType> = {
   Angular: SiAngular,

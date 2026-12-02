@@ -5,8 +5,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import s from "./contact.module.css";
 import { AnimatedText } from "@/components/motion/animated-text";
-
-const EMAIL = "amx72001@gmail.com";
+import { contact } from "@/content/site";
 
 type FieldErrors = { name?: string; email?: string; message?: string };
 
@@ -61,12 +60,12 @@ export default function Contact() {
 
   const mailtoHref = () => {
     const { subject, body } = compose();
-    return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const gmailHref = () => {
     const { subject, body } = compose();
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${contact.email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const validate = (): FieldErrors => {
@@ -126,7 +125,7 @@ export default function Contact() {
         : t("contact.copyHint")
       : idle;
 
-  const copyAddress = () => void copyText(EMAIL, "address");
+  const copyAddress = () => void copyText(contact.email, "address");
   const copyMessage = () => {
     const { subject, body } = compose();
     void copyText(`${t("contact.form.subject")}: ${subject}\n\n${body}`, "message");
@@ -194,7 +193,7 @@ export default function Contact() {
                 id="contact-address"
                 className="text-[16px] font-semibold text-[var(--color-accent)]"
               >
-                {EMAIL}
+                {contact.email}
               </bdi>
               <button
                 type="button"
@@ -283,7 +282,7 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                action={`mailto:${EMAIL}`}
+                action={`mailto:${contact.email}`}
                 method="post"
                 encType="text/plain"
                 className="contact-form relative grid grid-cols-2 gap-4 max-md:grid-cols-1"
@@ -433,7 +432,7 @@ export default function Contact() {
 
             <div className="flex gap-3.5 justify-start relative flex-wrap mt-10">
               <a
-                href="https://github.com/AmineMabrouk17"
+                href={contact.github}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex min-h-[50px] items-center gap-2.5 px-6 rounded-xl no-underline font-semibold text-sm bg-white/[0.04] text-[var(--color-text)] border border-[var(--color-field-border)] transition-[background-color,border-color,transform] duration-200 hover:bg-white/[0.08] hover:border-[var(--color-accent)] hover:-translate-y-0.5"
@@ -444,13 +443,13 @@ export default function Contact() {
                 GitHub
               </a>
               <a
-                href="tel:+21627865121"
+                href={`tel:${contact.phone}`}
                 className="inline-flex min-h-[50px] items-center gap-2.5 px-6 rounded-xl no-underline font-semibold text-sm bg-white/[0.04] text-[var(--color-text)] border border-[var(--color-field-border)] transition-[background-color,transform] duration-200 hover:bg-white/[0.08] hover:-translate-y-0.5"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
                 </svg>
-                <bdi dir="ltr">+216 27 865 121</bdi>
+                <bdi dir="ltr">{contact.phoneDisplay}</bdi>
               </a>
             </div>
           </div>
