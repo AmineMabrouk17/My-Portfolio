@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Script from "next/script";
 import {
   IBM_Plex_Sans_Arabic,
@@ -81,14 +82,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+const LOCALES = ["en", "fr", "ar"] as const;
+
+/** The stored language, read on the server so the first byte is already in the
+ *  visitor's language and direction. Without it the page rendered English in an
+ *  RTL shell and swapped a beat later. */
+async function readLocale(): Promise<(typeof LOCALES)[number]> {
+  const stored = (await cookies()).get("preferred-lang")?.value;
+  return stored && (LOCALES as readonly string[]).includes(stored)
+    ? (stored as (typeof LOCALES)[number])
+    : "en";
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await readLocale();
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${instrument.variable} ${jetbrains.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
@@ -101,7 +116,7 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         <ScrollProgress className="bg-[var(--color-accent)]" />
-        <Providers>
+        <Providers initialLocale={locale}>
           <SmoothScroll>{children}</SmoothScroll>
         </Providers>
       </body>

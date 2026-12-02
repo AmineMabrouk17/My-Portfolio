@@ -197,3 +197,11 @@
 **Why:** Arabic is a joined script, and CSS tracking pulls the joins apart. The site was applying 0.12–0.18em to every mono eyebrow, meta line, chip and ticker item, so the locale the product calls first-class read as disconnected letters on every screen.
 
 **Alternative considered:** Hand-clearing tracking per component — a dozen places to forget; the RTL rule covers the registers and leaves the Latin marks an explicit opt-out.
+
+## 2026-12-02 — The language is in a cookie so the first paint is right
+
+**Decision:** The chosen locale is written to a `preferred-lang` cookie as well as storage. The root layout reads it with `cookies()` and renders `lang`, `dir` and the copy in that language; the provider is seeded with the same value so hydration matches.
+
+**Why:** Every render was English, so a returning Arabic or French visitor got English copy inside an RTL shell until hydration swapped it — a visible flash of the wrong language on the locale the product calls first-class.
+
+**Trade-off:** Reading a cookie makes the route dynamic: the site no longer ships as static HTML from the CDN and is rendered per request on Vercel. Accepted because the page is a single small route and the LCP is dominated by the client bundle, not by HTML delivery.

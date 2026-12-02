@@ -10,6 +10,20 @@ type Locale = keyof typeof locales;
 
 const STORAGE_KEY = "preferred-lang";
 
+/** The cookie the server reads so the first paint is already in the right
+ *  language and direction. `localStorage` alone can only be read after
+ *  hydration, which flashed English over an RTL shell for returning visitors. */
+export const LOCALE_COOKIE = "preferred-lang";
+
+function persistLocale(locale: Locale) {
+  try {
+    localStorage.setItem(STORAGE_KEY, locale);
+    document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+  } catch {
+    /* storage disabled: the session still works, it just will not be remembered */
+  }
+}
+
 interface I18nContextType {
   locale: Locale;
   t: (key: string) => string;
@@ -37,18 +51,29 @@ function getSnapshot(): Locale {
   return saved && saved in locales ? saved : "en";
 }
 
-function getServerSnapshot(): Locale {
-  return "en";
-}
-
-export function I18nProvider({ children }: { children: ReactNode }) {
+export function I18nProvider({
+  children,
+  initialLocale = "en",
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  // The server snapshot is the locale the server already rendered, so hydration
+  // matches; the client snapshot then reads storage and takes over.
+  const getServerSnapshot = useCallback(() => initialLocale, [initialLocale]);
   const locale = useSyncExternalStore(subscribeToStorage, getSnapshot, getServerSnapshot);
   const [, forceRender] = useState(0);
 
   const setLocale = useCallback((newLocale: Locale) => {
-    localStorage.setItem(STORAGE_KEY, newLocale);
+    persistLocale(newLocale);
     forceRender((n) => n + 1);
   }, []);
+
+  // A visitor who stored a locale before the cookie existed gets one written on
+  // their next visit, so the following server render matches their choice.
+  useEffect(() => {
+    if (getSnapshot() !== initialLocale) persistLocale(getSnapshot());
+  }, [initialLocale]);
 
   // Keep <html lang/dir> in sync with the stored locale on first paint and on
   // every change. Without this a returning Arabic visitor keeps LTR layout
