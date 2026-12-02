@@ -91,16 +91,20 @@ function encodable(font: PDFFont, char: string): boolean {
 function toPdfText(text: string, font: PDFFont): string {
   let out = "";
   for (const char of text) {
-    const mapped = ASCII_MAP[char] ?? char;
-    for (const piece of mapped) {
-      if (encodable(font, piece)) {
-        out += piece;
-      } else if (!warnedGlyphs.has(piece)) {
-        warnedGlyphs.add(piece);
-        console.warn(
-          `[cv] Dropping glyph U+${piece.codePointAt(0)?.toString(16)} — not encodable in WinAnsi.`
-        );
-      }
+    if (encodable(font, char)) {
+      out += char;
+      continue;
+    }
+    const mapped = ASCII_MAP[char];
+    if (mapped) {
+      out += mapped;
+      continue;
+    }
+    if (!warnedGlyphs.has(char)) {
+      warnedGlyphs.add(char);
+      console.warn(
+        `[cv] Dropping glyph U+${char.codePointAt(0)?.toString(16)} — not encodable in WinAnsi.`
+      );
     }
   }
   return out;
@@ -223,6 +227,39 @@ class Composer {
     this.cursor -= gapAfter;
   }
 
+  items(
+    items: readonly string[],
+    font: PDFFont,
+    size: number,
+    leading: number,
+    color = FAINT,
+    separator = "  ·  "
+  ): void {
+    const lines: string[] = [];
+    let current: string[] = [];
+
+    for (const item of items) {
+      const candidate = [...current, item];
+      const width = font.widthOfTextAtSize(
+        toPdfText(candidate.join(separator), font),
+        size
+      );
+      if (current.length && width > CONTENT_WIDTH) {
+        lines.push(current.join(separator));
+        current = [item];
+      } else {
+        current = candidate;
+      }
+    }
+    if (current.length) lines.push(current.join(separator));
+
+    for (const line of lines) {
+      this.space(leading);
+      this.drawLine(toPdfText(line, font), font, size, color);
+      this.cursor -= leading;
+    }
+  }
+
   metaOnRight(text: string, size: number): void {
     const safe = toPdfText(text, this.regular);
     const width = this.regular.widthOfTextAtSize(safe, size);
@@ -302,13 +339,7 @@ function renderEntry(c: Composer, entry: CvEntry, first: boolean): void {
   }
 
   if (entry.tags?.length) {
-    c.paragraph(
-      entry.tags.join("  ·  "),
-      c.regular,
-      SIZE.tags,
-      LEADING.tags,
-      FAINT
-    );
+    c.items(entry.tags, c.regular, SIZE.tags, LEADING.tags, FAINT);
   }
 }
 
@@ -337,7 +368,7 @@ export async function renderCvPdf(data: CvDocument): Promise<Uint8Array> {
   c.gap(2);
   c.paragraph(data.role, regular, SIZE.role, 13, ACCENT);
   c.gap(4);
-  c.paragraph(data.contact.join("  ·  "), regular, SIZE.contact, LEADING.contact, MUTED);
+  c.items(data.contact, regular, SIZE.contact, LEADING.contact, MUTED);
   c.gap(10);
   c.rule(ACCENT, 1.1, 12);
 

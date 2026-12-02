@@ -34,27 +34,38 @@ async function main() {
 
   const browser = await chromium.launch({
     executablePath: CHROME,
-    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--no-zygote"],
   });
   const context = await browser.newContext({
-    viewport: { width: 1200, height: 780 },
-    recordVideo: { dir: VIDEO_DIR, size: { width: 1200, height: 780 } },
+    viewport: { width: 1024, height: 640 },
+    recordVideo: { dir: VIDEO_DIR, size: { width: 1024, height: 640 } },
   });
   const page = await context.newPage();
   page.setDefaultTimeout(60_000);
 
   const openMenu = async () => {
-    await page.getByRole("button", { name: /download cv/i }).click();
-    await page.locator("#cv-menu[data-open='true']").waitFor();
+    console.log("open menu");
+    const trigger = page.getByRole("button", { name: /download cv/i });
+    const menu = page.locator("#cv-menu");
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      await trigger.click();
+      await sleep(500);
+      if ((await menu.getAttribute("data-open")) === "true") {
+        return;
+      }
+    }
+    throw new Error("CV menu did not open");
   };
 
   const choose = async (label) => {
-    const [download] = await Promise.all([
-      page.waitForEvent("download"),
-      page.getByRole("button", { name: new RegExp(`^${label}`, "i") }).click(),
-    ]);
+    console.log("choose", label);
+    const button = page.getByRole("button", { name: new RegExp(`^${label}`, "i") }).first();
+    const pending = page.waitForEvent("download", { timeout: 90_000 });
+    await button.click();
+    const download = await pending;
     const file = path.join(OUT, download.suggestedFilename());
     await download.saveAs(file);
+    console.log("saved", file);
     return file;
   };
 
@@ -70,16 +81,18 @@ async function main() {
   await page.goto(`file://${enPng}`);
   await sleep(3200);
   await page.goto(BASE, { waitUntil: "networkidle" });
+  await sleep(1200);
 
   // 2. French
   await openMenu();
   await sleep(900);
-  const frPdf = await choose("Français");
+  const frPdf = await choose("French");
   await sleep(900);
   const frPng = await renderPages(frPdf, "cv-fr");
   await page.goto(`file://${frPng}`);
   await sleep(3200);
   await page.goto(BASE, { waitUntil: "networkidle" });
+  await sleep(1200);
 
   // 3. Edit a content entry, then download again.
   if (EDIT) {
@@ -96,8 +109,14 @@ async function main() {
     let applied = false;
     while (Date.now() < deadline) {
       const probe = await page.request.get(`${BASE}/api/cv/en`);
-      const body = Buffer.from(await probe.body()).toString("latin1");
-      if (body.includes("updated live from")) {
+      await fs.writeFile("/tmp/cv-probe.pdf", Buffer.from(await probe.body()));
+      let probeText = "";
+      try {
+        probeText = execFileSync("pdftotext", ["/tmp/cv-probe.pdf", "-"]).toString();
+      } catch {
+        probeText = "";
+      }
+      if (probeText.includes("updated live from")) {
         applied = true;
         break;
       }
