@@ -19,7 +19,7 @@
     "portraitAlt": "Portrait d'Amine Mabrouk, éclairé de côté dans la pièce sombre.",
     "role": "Développeur Full Stack — Angular · Laravel · Next.js · Python",
     "cta1": "Discuter de votre projet",
-    "cta2": "Voir les 7 projets en ligne"
+    "cta2": "Voir les 7 projets"
   },
   "wordmark": {
     "word": "AMINE",
@@ -94,7 +94,7 @@
   },
   "proj": {
     "num": "04 / PROJETS",
-    "h2": "Ce que je construis.",
+    "h2": "Ce que j'ai livré.",
     "sub": "Sept projets — plateformes web et bots Telegram. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · Base D1",

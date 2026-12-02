@@ -30,7 +30,10 @@ export default function ScrollReveal({
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      // Threshold 0, not a ratio: a reveal wrapping a very wide or very tall
+      // child can never reach a percentage of a box that extends past the
+      // viewport, and would stay hidden forever.
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" }
     );
 
     observer.observe(el);

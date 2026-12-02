@@ -157,3 +157,27 @@
 **Why:** At 768×1024 the stacked hero ran ~1100px tall, so "Discuss your project" and "See all 7 live projects" were cut in half by the fold and the primary action read as broken until the visitor scrolled.
 
 **Alternative considered:** Switching the composed desktop layout on at 768px — it fixes the fold too, but it also puts the small desktop-sized portrait on tablet portrait, which is the composition the stacked layout exists to avoid.
+
+## 2026-12-02 — A grid track that holds a marquee is pinned to `minmax(0, 1fr)`
+
+**Decision:** The About grid declares `grid-cols-[minmax(0,1fr)]` at mobile and every cell carries `min-w-0`; `ScrollReveal` observes at `threshold: 0` instead of `0.12`.
+
+**Why:** The marquee row is `w-max` by design (it must be wider than the viewport to loop). In a default `auto`/`1fr` track it sized the whole column to 11 214 px at 375 and 15 861 px at 1023, which stretched the sibling paragraph cell to the same width. The reveal observer never reached 12% of an 11k-px box, so the About bio and the proof strip stayed at `opacity: 0` on every phone and tablet. `minmax(0,1fr)` stops the track from being sized by content; a zero threshold stops one wide child from starving every reveal.
+
+**Alternative considered:** Raising the threshold tolerance or observing the parent — both leave the track 11k px wide and the text unreadably unwrapped; the track was the bug, not the observer alone.
+
+## 2026-12-02 — The hero composition centres physically, not logically
+
+**Decision:** The desktop portrait is positioned with `left: 50%; translate: -50%`, and the mobile `margin-inline` centring calcs are gone in favour of the grid area's `justify-self: center`.
+
+**Why:** `inset-inline-start: 50%` resolves to `right: 50%` under `dir="rtl"`, so in Arabic the portrait landed at x 264 while the wordmark's centre was 640 — it sat on the "A" instead of between the "M" and the "I", and the right half of the composition went empty. The wordmark itself is centred physically, so the layers it composes with must be too.
+
+**Alternative considered:** Keeping logical properties and flipping the translate with a `[dir="rtl"]` override; that leaves two rules to disagree about the same composition, and the portrait is a physical cut-out, not text.
+
+## 2026-12-02 — The static ticker stays one row where it is pinned
+
+**Decision:** Under `prefers-reduced-motion` the ticker track keeps `flex-wrap: nowrap` above 50rem; the stacked hero below that breakpoint still wraps, because the strip is in flow there.
+
+**Why:** The reduced-motion rule wrapped the strip onto a second row, which grew it from 42 px to 82 px while it is absolutely pinned to the section's foot: it covered the bottom 26 px of both hero CTAs and a hit test at the button's lower edge returned the ticker. Users who ask for less motion should not lose part of the primary action.
+
+**Alternative considered:** Moving the foot up by a hard-coded 40 px — it would drift as soon as the strip's content changed; the strip simply has one row at that size.
