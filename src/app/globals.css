@@ -188,6 +188,15 @@ html[lang="ar"] .font-mono {
   letter-spacing: 0;
 }
 
+/* Arabic is a joined script: letter-spacing pulls the joins apart, so every
+   tracked register (eyebrows, meta, chips, ticker) drops its tracking in RTL.
+   The Latin wordmark and the "A M" mark keep theirs — they are Latin by
+   design — and opt out with `.keep-tracking`. */
+html[dir="rtl"] [class*="tracking-"]:not(.keep-tracking),
+html[dir="rtl"] [class*="font-mono"]:not(.keep-tracking) {
+  letter-spacing: normal;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html.js .reveal,

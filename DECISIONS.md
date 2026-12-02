@@ -181,3 +181,19 @@
 **Why:** The reduced-motion rule wrapped the strip onto a second row, which grew it from 42 px to 82 px while it is absolutely pinned to the section's foot: it covered the bottom 26 px of both hero CTAs and a hit test at the button's lower edge returned the ticker. Users who ask for less motion should not lose part of the primary action.
 
 **Alternative considered:** Moving the foot up by a hard-coded 40 px — it would drift as soon as the strip's content changed; the strip simply has one row at that size.
+
+## 2026-12-02 — The phone hero invites before it proves
+
+**Decision:** Below 30rem the hero grid puts the foot — both actions — directly under the portrait and ahead of the two label columns; the actions themselves lead the foot. DOM order is untouched.
+
+**Why:** At 375×812 the primary action sat at y 1036, 224 px below the fold: a phone visitor saw a name and a face and had to scroll a full screen to be invited. Reordering the grid rows, rather than shrinking the portrait or deleting the proof, puts the action at y 635 and keeps the summary, the three live builds and the stack columns below it.
+
+**Alternative considered:** Hiding the two aria-hidden label columns and capping the portrait — it only recovers ~200 px, deletes the range claim the columns carry, and still leaves the fold dependent on one exact viewport height.
+
+## 2026-12-02 — Arabic labels carry no letter-spacing
+
+**Decision:** Under `dir="rtl"` every tracked register and the mono family resolve to `letter-spacing: normal`; the Latin wordmark and the "A M" mark keep theirs via `.keep-tracking`.
+
+**Why:** Arabic is a joined script, and CSS tracking pulls the joins apart. The site was applying 0.12–0.18em to every mono eyebrow, meta line, chip and ticker item, so the locale the product calls first-class read as disconnected letters on every screen.
+
+**Alternative considered:** Hand-clearing tracking per component — a dozen places to forget; the RTL rule covers the registers and leaves the Latin marks an explicit opt-out.

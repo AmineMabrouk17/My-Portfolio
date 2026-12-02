@@ -603,10 +603,29 @@
   }
 }
 
-/* Phones: the portrait's head starts at the name's baseline instead of over the
-   middle of it, so the wordmark reads as a name rather than as fragments behind
-   the hair. */
+/* Phones: the two label columns are the last thing before the ticker, and the
+   foot — with both hero actions — moves above them. On a 375x812 screen the
+   primary action was 224 px below the fold; now it lands right under the
+   portrait, and the proof paragraph reads after the invitation. */
 @media (max-width: 30rem) {
+  .hero {
+    grid-template-areas:
+      "meta meta"
+      "wordmark wordmark"
+      "avatar avatar"
+      "foot foot"
+      "left right"
+      "ticker ticker";
+  }
+
+  .foot {
+    padding-top: 0.5rem;
+  }
+
+  .actions {
+    order: -1;
+  }
+
   .portrait {
     /* The head starts at the baseline instead of the middle of the name; the
        portrait gives back the height it just added so the phone hero does not
@@ -749,6 +768,16 @@
     flex-wrap: wrap;
     width: auto;
   }
+}
+
+/* Arabic is a joined script: any tracking pulls the joins apart, so the mono
+   registers drop it in RTL. The wordmark keeps its own tracking because it is
+   Latin by design. */
+html[dir="rtl"] .meta,
+html[dir="rtl"] .col,
+html[dir="rtl"] .work a,
+html[dir="rtl"] .tickerTrack li {
+  letter-spacing: 0;
 }
 
 /* The name dissolves: each letter leaves at its own speed and direction, so
