@@ -7,7 +7,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
-import SmoothScroll from "@/components/SmoothScroll";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 const instrument = Instrument_Sans({
@@ -107,9 +106,7 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         <ScrollProgress className="bg-[var(--color-accent)]" />
-        <Providers>
-          <SmoothScroll>{children}</SmoothScroll>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
