@@ -165,7 +165,6 @@ html.js .reveal.visible {
 
 [data-marquee] {
   animation: marquee-x var(--marquee-duration, 48s) linear infinite;
-  will-change: transform;
 }
 
 html[dir="rtl"] [data-marquee] {
@@ -195,6 +194,14 @@ html.js [data-reveal="pending"] [data-animated-text-word] {
   html.js [data-reveal="pending"] [data-animated-text-word] {
     transform: none;
   }
+}
+
+/* Off-screen sections do not need style, layout or paint. This is containment,
+   not hiding: content stays in the accessibility tree, find-in-page and the
+   document flow; the intrinsic size only keeps the scrollbar honest. */
+main > section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 /* Scrollbar */
