@@ -2,19 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/I18nContext";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import s from "./LoopingPanels.module.css";
 
-const REPEATS = 3;
+const REPEATS = 4;
 const ACCENTS = ["bg-[var(--color-accent)]", "bg-[var(--color-accent-2)]", "bg-[var(--color-status)]"];
 
 /**
- * Inter-section looping strip.
+ * Inter-section looping strip (GSAP-6).
  *
- * A 56px band of repeated labels scrolling forever without a seam. The travel
- * is a CSS keyframe (`data-marquee`), not a GSAP tween, and the direction flip
- * on scroll-back is gone with it: one infinite tween plus a global wheel
- * observer cost more on a phone than the band is worth. Decorative only, so the
- * strip is hidden from assistive tech and parks under reduced motion.
+ * A 56px band of repeated labels that scrolls forever without a seam, and
+ * flips direction when the page scroll is reversed. Decorative only, so the
+ * whole strip is hidden from assistive tech, and `prefers-reduced-motion`
+ * leaves it parked as a static band.
  */
 export default function LoopingPanels({ className = "" }: { className?: string }) {
   const { t } = useI18n();
@@ -28,20 +28,70 @@ export default function LoopingPanels({ className = "" }: { className?: string }
   useEffect(() => {
     const strip = stripRef.current;
     if (!strip) return;
-    // Reduced motion parks the band; the slit animation is hidden in CSS, so
-    // there is nothing to mark as seen.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        setSeen(true);
-        io.disconnect();
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setSeen(true);
+            io.disconnect();
+          }
+        });
       },
       { threshold: 0.4 }
     );
     io.observe(strip);
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(strip);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    const track = strip?.querySelector<HTMLElement>("[data-loop-track]");
+    if (!strip || !track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let direction = 1;
+    const tween = gsap.to(track, {
+      xPercent: -50,
+      duration: 48,
+      ease: "none",
+      repeat: -1,
+    });
+
+    const trigger = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => {
+        if (self.direction === direction) return;
+        direction = self.direction;
+        gsap.to(tween, {
+          timeScale: direction,
+          duration: 0.5,
+          overwrite: true,
+        });
+      },
+    });
+
+    return () => {
+      trigger.kill();
+      tween.kill();
+    };
+  }, [items.length]);
 
   return (
     <section
@@ -55,11 +105,7 @@ export default function LoopingPanels({ className = "" }: { className?: string }
       <span aria-hidden="true" className={s.slit} />
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[var(--color-bg)] to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[var(--color-bg)] to-transparent" />
-      <div
-        data-marquee
-        style={{ ["--marquee-duration" as string]: "48s" }}
-        className="flex w-max items-center will-change-transform"
-      >
+      <div data-loop-track className="flex w-max items-center will-change-transform">
         {[0, 1].map((group) => (
           <div key={group} className="flex shrink-0 items-center">
             {Array.from({ length: REPEATS }).flatMap((_, repeat) =>

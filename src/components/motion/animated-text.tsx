@@ -1,7 +1,23 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type ElementType,
+} from "react";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Layout effect timing hides each word beneath its mask before the first
+// paint, preventing a flash of unmasked text; the useEffect fallback avoids
+// the SSR warning.
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type AnimatedTextProps = {
   /** Full sentence to split into masked, staggered words. */
@@ -15,19 +31,10 @@ export type AnimatedTextProps = {
   stagger?: number;
   /** Per-word travel time, in seconds. */
   duration?: number;
-  /** Kept for call-site compatibility; the reveal triggers on intersection. */
+  /** ScrollTrigger start position. */
   threshold?: string;
 };
 
-/**
- * A sentence revealed word by word from behind a mask.
- *
- * CSS does all of it: the words start translated inside their overflow-hidden
- * wrapper (globals.css), and flipping `data-reveal` runs a staggered transform
- * transition. The only JavaScript is an IntersectionObserver that flips the
- * attribute once — GSAP used to animate every heading on a throttled phone, and
- * that work showed up as main-thread time in Lighthouse.
- */
 export function AnimatedText({
   text,
   as: Tag = "p",
@@ -35,74 +42,68 @@ export function AnimatedText({
   delay = 0,
   stagger = 0.03,
   duration = 0.9,
+  threshold = "top 85%",
 }: AnimatedTextProps) {
   const ref = useRef<HTMLElement>(null);
   const words = text.split(" ").filter(Boolean);
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el || words.length === 0) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.dataset.reveal = "visible";
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          el.dataset.reveal = "visible";
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-    observer.observe(el);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el.querySelectorAll("[data-animated-text-word]"),
+        { yPercent: 115 },
+        {
+          yPercent: 0,
+          duration,
+          delay,
+          stagger,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: el,
+            start: threshold,
+            toggleActions: "play none none none",
+          },
+        },
+      );
+    }, el);
 
-    // Never leave copy hidden if the observer or hydration never runs.
-    const failsafe = window.setTimeout(() => {
-      if (el.dataset.reveal === "pending") el.dataset.reveal = "visible";
-    }, 4000);
-
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(failsafe);
-    };
-  }, [words.length]);
+    return () => ctx.revert();
+  }, [text, delay, stagger, duration, threshold]);
 
   if (words.length === 0) return null;
 
-  const Component = Tag as React.ElementType;
+  const Component = Tag as ElementType;
 
   return (
-    <Component
-      ref={ref}
-      aria-label={text}
-      data-reveal="pending"
-      className={cn(className)}
-      style={
-        {
-          "--reveal-delay": `${delay}s`,
-          "--reveal-stagger": `${stagger}s`,
-          "--reveal-duration": `${duration}s`,
-        } as CSSProperties
-      }
-    >
+    // Full sentence lives on the label so screen readers hear one fluent
+    // phrase instead of fragmented words.
+    <Component ref={ref} aria-label={text} className={cn(className)}>
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden align-top">
+        <Fragment key={`${word}-${i}`}>
           <span
             aria-hidden="true"
-            data-animated-text-word
-            style={{ "--i": i } as CSSProperties}
-            className="inline-block will-change-transform"
+            className="inline-block overflow-hidden align-top"
           >
-            {word}
+            <span
+              data-animated-text-word
+              className="inline-block will-change-transform"
+            >
+              {word}
+            </span>
           </span>
-          {/* A real space text node keeps copy/paste and find-in-page readable
-              instead of "Engineerwhoships." */}
+          {/* A real space text node: keeps copy/paste, find-in-page and
+              reader mode readable instead of "Engineerwhoships." */}
           {i < words.length - 1 ? " " : null}
-        </span>
+        </Fragment>
       ))}
     </Component>
   );
