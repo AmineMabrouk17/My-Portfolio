@@ -73,7 +73,7 @@ export default function Navbar() {
         <a
           href="#top"
           aria-label={t("nav.home")}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[14px] font-bold tracking-[0.22em] uppercase text-[var(--color-text)] no-underline"
+          className="keep-tracking inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[14px] font-bold tracking-[0.22em] uppercase text-[var(--color-text)] no-underline"
         >
           A M
         </a>
