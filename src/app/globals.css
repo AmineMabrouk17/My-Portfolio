@@ -156,6 +156,35 @@ html.js .reveal.visible {
   transform: translateY(0);
 }
 
+/* Timeline cards arrive as they enter the viewport; the stagger comes from
+   --i, set by the section's observer. */
+.timeline-card {
+  transition: opacity 0.7s var(--ease-out, ease-out) calc(var(--i, 0) * 60ms),
+    transform 0.7s var(--ease-out, ease-out) calc(var(--i, 0) * 60ms);
+}
+
+html.js .timeline-card[data-in="false"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (min-width: 48rem) {
+  html.js .timeline-card[data-in="false"] {
+    transform: translateX(64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-card {
+    transition: none;
+  }
+
+  html.js .timeline-card[data-in="false"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Looping strips. A CSS keyframe on a track whose two halves are identical, so
    the -50% wrap is seamless and no JavaScript ticks forever behind it. */
 @keyframes marquee-x {

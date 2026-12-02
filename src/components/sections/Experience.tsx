@@ -4,7 +4,6 @@ import { useRef, useState, useEffect } from "react";
 import { useI18n } from "@/i18n/I18nContext";
 import styles from "./experience.module.css";
 import { AnimatedText } from "@/components/motion/animated-text";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const jobs = [
   {
@@ -45,6 +44,7 @@ function JobCard({ t, job, index }: { t: (key: string) => string; job: (typeof j
   return (
     <article
       data-card-index={index}
+      data-in="false"
       className="timeline-card rounded-[18px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-7 transition-colors hover:border-[var(--color-accent)]/40"
     >
       <div className="flex items-center justify-between flex-wrap gap-2.5 mb-4">
@@ -149,59 +149,44 @@ export default function Experience() {
     const root = rootRef.current;
     if (!root) return;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".timeline-card");
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".timeline-card"));
+    cards.forEach((card, i) => card.style.setProperty("--i", String(i)));
 
-      if (isDesktop) {
-        gsap.fromTo(
-          cards,
-          { x: 120, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            stagger: 0.08,
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top 82%",
-            },
-          },
-        );
-      } else {
-        gsap.fromTo(
-          cards,
-          { y: 32, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: "power2.out",
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: rootRef.current,
-              start: "top 85%",
-            },
-          },
-        );
-      }
+    // Cards arrive as they enter; the rail follows whichever card crosses the
+    // middle of the viewport. Both are IntersectionObservers — the GSAP
+    // timelines and ScrollTriggers that did this were a large slice of the
+    // phone's main-thread time.
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.in = "true";
+          reveal.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
 
-      cards.forEach((card) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 55%",
-          end: "bottom 55%",
-          onToggle: (self) => {
-            if (self.isActive) {
-              setActive(Number(card.dataset.cardIndex ?? 0));
-            }
-          },
-        });
-      });
-    }, root);
+    const active = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          setActive(Number((entry.target as HTMLElement).dataset.cardIndex ?? 0));
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
 
-    return () => ctx.revert();
-  }, [ready, reducedMotion, isDesktop]);
+    cards.forEach((card) => {
+      reveal.observe(card);
+      active.observe(card);
+    });
+
+    return () => {
+      reveal.disconnect();
+      active.disconnect();
+    };
+  }, [ready, reducedMotion]);
 
   // The rail fills with the section's own scroll progress: the timeline is
   // drawn, not simply present.

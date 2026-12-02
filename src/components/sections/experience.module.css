@@ -28,3 +28,34 @@
     box-shadow: none;
   }
 }
+
+/* Cards arrive as they enter the viewport; `data-in` is set once by an
+   IntersectionObserver. Stagger comes from --i, so no animation library is
+   needed for the timeline. */
+.timeline-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-out, ease-out) calc(var(--i, 0) * 70ms),
+    transform 0.7s var(--ease-out, ease-out) calc(var(--i, 0) * 70ms),
+    border-color 0.2s ease;
+}
+
+.timeline-card[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 48rem) {
+  .timeline-card {
+    transform: translateX(60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-card {
+    opacity: 1;
+    transform: none;
+    transition: border-color 0.2s ease;
+  }
+}
