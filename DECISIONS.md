@@ -265,3 +265,27 @@
 **Decision:** `src/content/cv.test.ts` asserts the document model in both locales and extracts the rendered PDF text with `unpdf`, a dev-only dependency.
 
 **Why:** The requirement is that the *generator output* contains the fields, not just the intermediate model; extracting real PDF text catches encoding and layout regressions (French accents included) that a model-only assertion would miss.
+
+## 2026-12-03 — The CV is a one-page, four-project document
+
+**Decision:** The PDF prints a four-project shortlist (`cvProjects` in `src/content/site.ts`: Crypto & Stocks, Cast n Cue, BudgetIQ, Smart-Paste) and must render on exactly one A4 page; the site keeps all seven projects.
+
+**Why:** The CV is a resume, not a project archive: the two Telegram bots and GameStore TN leave the PDF while staying on the portfolio, and a second page reads as padding. The renderer retries at a denser scale (down to 0.9) if a longer French string overflows, and the test asserts one page.
+
+**Alternative considered:** Trimming `projects` itself — that would delete cards the portfolio still shows and couple the resume's scope to the website's catalogue.
+
+## 2026-12-03 — CV copy gets its own summary
+
+**Decision:** `cv.doc.summary` carries a CV-specific profile that names only the shortlisted projects; the About bio stays on the site unchanged.
+
+**Why:** The About bio opens on RakT3adiBot, one of the removed bots. Reusing it would advertise a project the CV no longer lists.
+
+**Alternative considered:** Editing `about.bio` — that would rewrite the site's About section to serve the PDF.
+
+## 2026-12-03 — The CV ships four projects on a single A4 page
+
+**Decision:** The CV prints a fixed four-project shortlist (`cvProjectSlugs`: crypto, castcue, budgetiq, smartpaste) and must fit one A4 page; `renderCvPdf` retries at a denser scale, down to 0.9, instead of ever emitting a second page.
+
+**Why:** A recruiter skims one page. The brief asked for four projects with the Telegram bots removed, so the site keeps all seven cards while the PDF reads a CV-only selection; dropping the skills evidence lines (one of which named RakT3adiBot) and adding a CV-specific `cv.doc.summary` keeps the same one-page promise in English and French.
+
+**Alternative considered:** Filtering the `projects` array itself — that would delete the bots from the portfolio too, and the request scoped the cut to the CV.

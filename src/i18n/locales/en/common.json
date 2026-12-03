@@ -238,6 +238,7 @@
     "en": "English",
     "fr": "French",
     "doc": {
+      "summary": "I build products end to end — schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1, BudgetIQ puts Gemini inside a live finance dashboard, the crypto dashboard streams Binance and Yahoo Finance data in real time, and Smart-Paste turns the clipboard into a private notebook. Different stacks, one standard.",
       "experience": "Experience",
       "projects": "Selected projects",
       "skills": "Skills",

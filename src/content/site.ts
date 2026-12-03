@@ -216,6 +216,22 @@ export const projects: readonly ProjectEntry[] = [
   },
 ];
 
+/**
+ * The CV ships a four-project shortlist, in this order. The site keeps every
+ * card; this list only decides what the PDF prints, so the portfolio can grow
+ * without the resume turning into a second page.
+ */
+export const cvProjectSlugs: readonly string[] = [
+  "crypto",
+  "castcue",
+  "budgetiq",
+  "smartpaste",
+];
+
+export const cvProjects: readonly ProjectEntry[] = cvProjectSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is ProjectEntry => Boolean(project));
+
 export const jobs: readonly JobEntry[] = [
   {
     id: "job1",

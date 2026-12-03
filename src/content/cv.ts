@@ -3,9 +3,9 @@ import fr from "@/i18n/locales/fr/common.json";
 import {
   contact,
   cvLocales,
+  cvProjects,
   education,
   jobs,
-  projects,
   skillGroups,
   type CvLocale,
 } from "./site";
@@ -139,7 +139,7 @@ export function buildCvDocument(
     filename: cvFilename(locale),
     name: text("wordmark.owner", "Amine Mabrouk"),
     role: text("wordmark.role", "Full Stack Developer"),
-    summary: text("about.bio"),
+    summary: text("cv.doc.summary") || text("about.bio"),
     contact: [
       text("wordmark.location"),
       contact.email,
@@ -165,7 +165,7 @@ export function buildCvDocument(
       },
       {
         heading: text("cv.doc.projects", "Projects"),
-        entries: projects.map((project) => ({
+        entries: cvProjects.map((project) => ({
           title: text(`proj.${project.slug}.title`),
           meta: text(`proj.${project.slug}.sub`),
           body: text(`proj.${project.slug}.one`),
@@ -176,7 +176,6 @@ export function buildCvDocument(
         heading: text("cv.doc.skills", "Skills"),
         entries: skillGroups.map((group) => ({
           title: text(`skills.${group.id}`),
-          meta: text(`skills.evidence.${group.id}`),
           tags: [...group.tags],
         })),
       },

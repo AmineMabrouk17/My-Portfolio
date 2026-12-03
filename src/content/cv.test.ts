@@ -50,6 +50,24 @@ describe("buildCvDocument", () => {
     );
   });
 
+  it("prints exactly four projects and leaves the Telegram bots out", () => {
+    const doc = buildCvDocument("en");
+    const projects = doc.sections[1].entries;
+
+    expect(projects).toHaveLength(4);
+    expect(projects.map((entry) => entry.title)).toEqual([
+      "Crypto & Stocks Dashboard",
+      "Cast n Cue — Movie & TV Tracker",
+      "BudgetIQ — AI Budget Planner",
+      "Smart-Paste Notebook — Clipboard-First Notes",
+    ]);
+
+    const printed = JSON.stringify(doc);
+    expect(printed).not.toMatch(/RakT3adi/i);
+    expect(printed).not.toMatch(/Salet/i);
+    expect(printed).not.toMatch(/GameStore/i);
+  });
+
   it("builds the French CV with translated headings and accents intact", () => {
     const doc = buildCvDocument("fr");
 
@@ -113,6 +131,7 @@ describe("renderCvPdf", () => {
     expect(header).toBe("%PDF-");
 
     const loaded = await PDFDocument.load(bytes);
+    expect(loaded.getPageCount()).toBe(1);
     const page = loaded.getPages()[0];
     expect(page.getWidth()).toBeCloseTo(595.28, 1);
     expect(page.getHeight()).toBeCloseTo(841.89, 1);
@@ -127,6 +146,8 @@ describe("renderCvPdf", () => {
   it("keeps French accents and headings in the French PDF", async () => {
     const doc = buildCvDocument("fr");
     const bytes = await renderCvPdf(doc);
+    const loaded = await PDFDocument.load(bytes);
+    expect(loaded.getPageCount()).toBe(1);
     const text = await textOf(bytes);
 
     expect(text).toContain("Développeur Full Stack");
