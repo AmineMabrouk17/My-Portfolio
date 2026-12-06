@@ -22,7 +22,8 @@ const SECTIONS = [
   { id: "skills", num: "02", label: "Skills" },
   { id: "experience", num: "03", label: "Experience" },
   { id: "projects", num: "04", label: "Projects" },
-  { id: "contact", num: "05", label: "Contact" },
+  { id: "education", num: "05", label: "Education" },
+  { id: "contact", num: "06", label: "Contact" },
 ] as const;
 
 export default function SectionRail() {

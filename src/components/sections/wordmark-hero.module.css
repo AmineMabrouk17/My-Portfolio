@@ -75,7 +75,7 @@
 
 .status {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.4rem;
   color: var(--color-status);
 }
@@ -84,6 +84,8 @@
   display: block;
   width: 6px;
   height: 6px;
+  /* keep the dot on the first line when the label wraps on a phone */
+  margin-block-start: 0.48em;
   border-radius: 50%;
   background: var(--color-status);
   animation: pulse 2s infinite;

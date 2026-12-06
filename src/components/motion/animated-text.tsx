@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export type AnimatedTextProps = {
@@ -90,19 +90,22 @@ export function AnimatedText({
       }
     >
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden align-top">
-          <span
-            aria-hidden="true"
-            data-animated-text-word
-            style={{ "--i": i } as CSSProperties}
-            className="inline-block will-change-transform"
-          >
-            {word}
+        <Fragment key={`${word}-${i}`}>
+          <span className="inline-block overflow-hidden align-top">
+            <span
+              aria-hidden="true"
+              data-animated-text-word
+              style={{ "--i": i } as CSSProperties}
+              className="inline-block will-change-transform"
+            >
+              {word}
+            </span>
           </span>
-          {/* A real space text node keeps copy/paste and find-in-page readable
-              instead of "Engineerwhoships." */}
+          {/* The gap must live between the two masked boxes, not inside one:
+              a space after an inline-block child is trimmed, which fused every
+              heading into "Engineerwhoships." */}
           {i < words.length - 1 ? " " : null}
-        </span>
+        </Fragment>
       ))}
     </Component>
   );
