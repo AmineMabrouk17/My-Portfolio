@@ -36,7 +36,7 @@ const arabic = IBM_Plex_Sans_Arabic({
 const siteUrl = "https://my-portfolio-seven-chi-94.vercel.app";
 const title = "Amine Mabrouk — Full Stack Developer Portfolio";
 const description =
-  "Amine Mabrouk's portfolio — Full Stack Developer specializing in Angular, Next.js, Node.js and Laravel. Based in Tunis, Tunisia.";
+  "Amine Mabrouk — full-stack developer in Tunis building web apps, dashboards and Telegram bots for SaaS founders and small product teams. Next.js, Angular, Laravel, Rust.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
