@@ -50,7 +50,7 @@ describe("buildCvDocument", () => {
     );
   });
 
-  it("prints exactly four projects and leaves the Telegram bots out", () => {
+  it("prints exactly four projects and leaves the extra builds out", () => {
     const doc = buildCvDocument("en");
     const projects = doc.sections[1].entries;
 
@@ -64,7 +64,7 @@ describe("buildCvDocument", () => {
 
     const printed = JSON.stringify(doc);
     expect(printed).not.toMatch(/RakT3adi/i);
-    expect(printed).not.toMatch(/Salet/i);
+    expect(printed).not.toMatch(/Folia/i);
     expect(printed).not.toMatch(/GameStore/i);
   });
 

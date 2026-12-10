@@ -48,9 +48,9 @@
   "about": {
     "num": "01 / ABOUT",
     "h2": "Engineer who ships.",
-    "sub": "Seven shipped products: full-stack web platforms and Telegram bots.",
+    "sub": "Seven shipped products: full-stack web platforms, a Telegram bot and a private reading library.",
     "bio": "I build products end to end — schema, API, interface, deploy. RakT3adiBot is an Arabic-first exam planner that reads photographed homework and takes plain Tunisian Arabic, with 130 tests, an idempotent 30-second scheduler and seven rotating backups; Cast n Cue runs on Cloudflare Workers and D1; BudgetIQ puts Gemini inside a live finance dashboard. Different stacks, one standard.",
-    "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • SaletBot · Arabic-first"
+    "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · private library"
   },
   "skills": {
     "num": "02 / SKILLS",
@@ -95,7 +95,7 @@
   "proj": {
     "num": "04 / PROJECTS",
     "h2": "Things I've shipped.",
-    "sub": "Seven projects — web platforms and Telegram bots. Every card carries the case study, the stack, and a live link or a way to ask about it.",
+    "sub": "Seven projects — web platforms, a Telegram bot and a private reading library. Every card carries the case study, the stack, and a live link or a way to ask about it.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · D1 Database",
       "title": "Cast n Cue — Movie & TV Tracker",
@@ -128,13 +128,13 @@
       "result": "Students chat, snap a page from a textbook, and revise from one thread; 130 tests cover the flows end to end.",
       "one": "An Arabic revision planner you can talk to — or hand your homework."
     },
-    "saletbot": {
-      "sub": "Python · Gemini · Pillow · SQLite",
-      "title": "SaletBot — Prayer Times & Athkar",
-      "problem": "Prayer times, athkar and Qibla live in separate apps, and a general chatbot can invent religious answers.",
-      "solution": "Built a private Arabic bot around authoritative sources: AlAdhan prayer times for Tunisia with cached fallback, T-15 and exact-time reminders, a Hisn al-Muslim athkar corpus with daily rotation, and a 900px Qibla compass. Gemini answers only within prayer and athkar bounds, refuses fatwas, and falls back to stored text when it cannot reach the model.",
-      "result": "One quiet daily assistant where every schedule and dhikr is sourced, and the AI never becomes the authority.",
-      "one": "Prayer times and athkar, sourced and scheduled."
+    "folia": {
+      "sub": "TanStack Start · Cloudflare Workers · D1 · R2",
+      "title": "Folia — Private Reading Library",
+      "problem": "Reading progress, highlights and bookmarks scatter across apps and devices, and most readers either lock you to one store or move your library into someone else's cloud.",
+      "solution": "Built a full-stack TanStack Start app on Cloudflare Workers: a D1 library through Drizzle for books, chapters, highlights, bookmarks and progress, private PDF uploads capped at 20 MB in R2 opened in the browser's native viewer, optimistic TanStack Query mutations, light/sepia/dark page and reader themes, keyboard shortcuts, and notes exported as a text file.",
+      "result": "A calm, private home for your books where every highlight, bookmark and page position follows you between devices — and the PDF stays yours.",
+      "one": "A calm, private home for every book you own."
     },
     "smartpaste": {
       "sub": "React 19 · Vite · Supabase · Tailwind CSS",
@@ -225,7 +225,7 @@
     "location": "Tunis, Tunisia"
   },
   "strip": {
-    "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 tests|GameStore TN · RTL|BudgetIQ · Gemini|SaletBot · Arabic-first|Nouara · Angular + Laravel"
+    "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 tests|GameStore TN · RTL|BudgetIQ · Gemini|Folia · private library|Nouara · Angular + Laravel"
   },
   "cv": {
     "download": "Download CV",

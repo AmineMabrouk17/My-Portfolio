@@ -47,13 +47,13 @@ Range with delivery depth: production full-stack web platforms (Angular/Laravel,
 
 ## Evidence on Hand
 
-Real, publicly reachable projects with live URLs and source repos, as curated in `src/components/sections/Projects.tsx`:
+Real, publicly reachable projects with live URLs and source repos, as curated in `src/content/site.ts`:
 
 - Cast n Cue — Next.js on Cloudflare Workers + D1, TMDB/Trakt/TVmaze, Better Auth.
 - GameStore TN — Next.js on Cloudflare Workers + D1, Arabic/French RTL marketplace for game accounts.
 - BudgetIQ — Next.js + Supabase + Gemini AI budget planner.
 - RakT3adiBot — Python Telegram revision bot: Arabic-first chat with an allowlisted tool layer plus photo/PDF reading through Gemini, 130 tests.
-- SaletBot — Python Telegram prayer-times/athkar bot.
+- Folia — TanStack Start on Cloudflare Workers + D1/R2: private reading library for progress, highlights, bookmarks and 20 MB PDF uploads.
 - Crypto & Stocks Dashboard — real-time Binance WebSocket + Yahoo Finance, with a Rust (axum/tokio) backend workspace of nine crates.
 - Smart-Paste Notebook — React 19 + Vite + Supabase notebook where pasting Markdown, HTML, or an image becomes a saved, private block.
 - Compound: 130 pytest cases on RakT3adiBot, required CI on six repos, five systemd services in production.

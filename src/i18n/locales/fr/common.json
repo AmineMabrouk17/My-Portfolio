@@ -48,9 +48,9 @@
   "about": {
     "num": "01 / À PROPOS",
     "h2": "Ingénieur qui livre.",
-    "sub": "Sept produits livrés : plateformes web full-stack et bots Telegram.",
+    "sub": "Sept produits livrés : plateformes web full-stack, un bot Telegram et une bibliothèque de lecture privée.",
     "bio": "Je construis des produits de bout en bout — schéma, API, interface, déploiement. RakT3adiBot est un planificateur de révision arabe-first qui lit les devoirs photographiés et comprend le tunisien, avec 130 tests, un ordonnanceur idempotent de 30 secondes et sept sauvegardes tournantes ; Cast n Cue tourne sur Cloudflare Workers et D1 ; BudgetIQ place Gemini dans un tableau de bord financier. Des stacks différentes, un seul standard.",
-    "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • SaletBot · arabe d'abord"
+    "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · bibliothèque privée"
   },
   "skills": {
     "num": "02 / COMPÉTENCES",
@@ -95,7 +95,7 @@
   "proj": {
     "num": "04 / PROJETS",
     "h2": "Ce que j'ai livré.",
-    "sub": "Sept projets — plateformes web et bots Telegram. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
+    "sub": "Sept projets — plateformes web, un bot Telegram et une bibliothèque de lecture privée. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · Base D1",
       "title": "Cast n Cue — Suivi de films & séries",
@@ -128,13 +128,13 @@
       "result": "L'étudiant discute, photographie une page et révise depuis une seule conversation ; 130 tests couvrent les parcours de bout en bout.",
       "one": "Un planificateur de révision arabe avec qui parler — ou à qui donner ses devoirs."
     },
-    "saletbot": {
-      "sub": "Python · Gemini · Pillow · SQLite",
-      "title": "SaletBot — Horaires de prière & Athkar",
-      "problem": "Les horaires de prière, les athkar et la Qibla vivent dans des applis séparées, et un chatbot généraliste peut inventer des réponses religieuses.",
-      "solution": "Développement d'un bot arabe privé autour de sources fiables : horaires AlAdhan pour la Tunisie avec cache de secours, rappels à T-15 et à l'heure exacte, corpus d'athkar Hisn al-Muslim avec rotation quotidienne, et boussole Qibla de 900 px. Gemini répond uniquement dans le cadre de la prière et des athkar, refuse les fatwas et se rabat sur le texte stocké lorsqu'il ne peut pas joindre le modèle.",
-      "result": "Un assistant quotidien discret où chaque horaire et chaque dhikr est sourcé, et où l'IA ne devient jamais l'autorité.",
-      "one": "Horaires de prière et athkar, sourcés et planifiés."
+    "folia": {
+      "sub": "TanStack Start · Cloudflare Workers · D1 · R2",
+      "title": "Folia — Bibliothèque de lecture privée",
+      "problem": "La progression de lecture, les surlignages et les signets se dispersent entre applis et appareils, et la plupart des lecteurs vous enferment dans une boutique ou déplacent votre bibliothèque dans le cloud d'un autre.",
+      "solution": "Développement d'une app full-stack TanStack Start sur Cloudflare Workers : une bibliothèque D1 via Drizzle pour les livres, chapitres, surlignages, signets et la progression, des PDF privés (20 Mo max) stockés dans R2 et ouverts dans le lecteur natif du navigateur, des mutations optimistes TanStack Query, des thèmes clair/sépia/sombre pour la page et la lecture, des raccourcis clavier et l'export des notes en fichier texte.",
+      "result": "Un chez-soi calme et privé pour vos livres, où chaque surlignage, signet et position de page vous suit d'un appareil à l'autre — et le PDF reste le vôtre.",
+      "one": "Un refuge calme et privé pour chacun de vos livres."
     },
     "smartpaste": {
       "sub": "React 19 · Vite · Supabase · Tailwind CSS",
@@ -225,7 +225,7 @@
     "location": "Tunis, Tunisie"
   },
   "strip": {
-    "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 tests|GameStore TN · RTL|BudgetIQ · Gemini|SaletBot · arabe d'abord|Nouara · Angular + Laravel"
+    "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 tests|GameStore TN · RTL|BudgetIQ · Gemini|Folia · bibliothèque privée|Nouara · Angular + Laravel"
   },
   "cv": {
     "download": "Télécharger le CV",
