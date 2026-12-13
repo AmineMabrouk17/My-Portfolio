@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-13 — RakT3adiBot leaves the portfolio; BudgetIQ gains its cost outcome
+
+**Decision:** Delete the RakT3adiBot card from `src/content/site.ts` and its `proj.rakt3adi` copy from all three locales, then scrub every remaining mention: hero headline and project count (7 → 6), About sub/bio/marquee, skills evidence, hero strip, `PRODUCT.md`, `motion-lab/`, and the now-unused screenshot. The About bio opens on Cast n Cue and BudgetIQ; BudgetIQ copy now says fallback routing cuts API costs by 40% and transactions are categorized in real time.
+
+**Why:** With the card gone, a bio and marquee that still led with the bot sold a project a visitor could not open, and the hero count was wrong. The BudgetIQ clause replaces a stack note with a business outcome.
+
+**Alternative considered:** Keeping the prose and deleting only the card — the portfolio would keep advertising a product it no longer shows. Past entries above stay as written; they record what was true when they were made.
+
 ## 2026-11-23 — Lumina card replaced by GameStore TN
 
 **Decision:** Drop the Lumina project card and put GameStore TN in its slot.

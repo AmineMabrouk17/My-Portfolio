@@ -14,12 +14,12 @@
   },
   "hero": {
     "tag": "Ouvert au télétravail à temps plein et au freelance · Tunis · UTC+1",
-    "headline": "J'ai construit un bot d'examen en arabe, une boutique Stripe et un tableau de bord financier IA,",
+    "headline": "J'ai construit une marketplace arabe-first, un tableau de bord financier IA et une bibliothèque de lecture privée,",
     "headlineAccent": "de bout en bout.",
     "portraitAlt": "Portrait d'Amine Mabrouk, éclairé de côté dans la pièce sombre.",
     "role": "Développeur Full Stack — Angular · Laravel · Next.js · Python",
     "cta1": "Discuter de votre projet",
-    "cta2": "Voir les 7 projets"
+    "cta2": "Voir les 6 projets"
   },
   "wordmark": {
     "word": "AMINE",
@@ -48,9 +48,9 @@
   "about": {
     "num": "01 / À PROPOS",
     "h2": "Ingénieur qui livre.",
-    "sub": "Sept produits livrés : plateformes web full-stack, un bot Telegram et une bibliothèque de lecture privée.",
-    "bio": "Je construis des produits de bout en bout — schéma, API, interface, déploiement. RakT3adiBot est un planificateur de révision arabe-first qui lit les devoirs photographiés et comprend le tunisien, avec 130 tests, un ordonnanceur idempotent de 30 secondes et sept sauvegardes tournantes ; Cast n Cue tourne sur Cloudflare Workers et D1 ; BudgetIQ place Gemini dans un tableau de bord financier. Des stacks différentes, un seul standard.",
-    "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · bibliothèque privée"
+    "sub": "Six produits livrés : plateformes web full-stack, un tableau de bord financier IA et une bibliothèque de lecture privée.",
+    "bio": "Je construis des produits de bout en bout — schéma, API, interface, déploiement. Cast n Cue tourne sur Cloudflare Workers et D1 ; BudgetIQ transforme Gemini en tableau de bord financier où le routage de repli réduit les coûts d'API de 40 % et les transactions sont catégorisées en temps réel ; GameStore TN livre une marketplace RTL arabe-first ; Folia héberge une bibliothèque de lecture privée sur Workers et R2. Des stacks différentes, un seul standard.",
+    "marquee": "Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · R2 • Crypto · Rust"
   },
   "skills": {
     "num": "02 / COMPÉTENCES",
@@ -67,8 +67,8 @@
       "backend": "API Rust axum · Laravel REST chez Infraway",
       "databases": "Migrations D1 · auth Supabase",
       "devops": "CI obligatoire sur 6 dépôts · 5 services systemd",
-      "ai": "Chaîne de repli BudgetIQ · vision RakT3adiBot",
-      "testing": "130 tests pytest · E2E Playwright"
+      "ai": "Routage de repli BudgetIQ · IA multi-modèles Crypto",
+      "testing": "suites pytest · E2E Playwright"
     }
   },
   "exp": {
@@ -95,7 +95,7 @@
   "proj": {
     "num": "04 / PROJETS",
     "h2": "Ce que j'ai livré.",
-    "sub": "Sept projets — plateformes web, un bot Telegram et une bibliothèque de lecture privée. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
+    "sub": "Six projets — plateformes web, un tableau de bord financier IA et une bibliothèque de lecture privée. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · Base D1",
       "title": "Cast n Cue — Suivi de films & séries",
@@ -119,14 +119,6 @@
       "solution": "Développement d'un gestionnaire financier open-source avec authentification Supabase, tableaux de bord en temps réel, graphiques par catégorie, citations quotidiennes et un chatbot Gemini qui analyse le langage naturel pour proposer des transactions.",
       "result": "Un planificateur où discuter en langage naturel capture instantanément dépenses et revenus dans un tableau de bord interactif.",
       "one": "Enregistrez vos dépenses en discutant avec une IA."
-    },
-    "rakt3adi": {
-      "sub": "Python · Telegram Bot API · Gemini · SQLite",
-      "title": "RakT3adiBot — Planificateur de révision",
-      "problem": "Les plans de révision vivent dans des notes et des groupes, alors les dates d'examen filent — et un devoir photographié doit être retapé avant d'être planifié.",
-      "solution": "Développement d'un bot Telegram arabe-first qui comprend le tunisien, le français et l'anglais, ramène la demande à une action autorisée et attend une confirmation — Gemini en primaire, NVIDIA en secours, chaque appel journalisé. Une photo ou un PDF devient transcription fidèle, résumé, questions de révision ou fiche d'examen en un geste. Rappels J-2 et J-1, dua du matin, ordonnanceur idempotent de 30 secondes, sept sauvegardes SQLite tournantes, et un panneau d'administration sur invitation pour les utilisateurs, les modèles et les statistiques.",
-      "result": "L'étudiant discute, photographie une page et révise depuis une seule conversation ; 130 tests couvrent les parcours de bout en bout.",
-      "one": "Un planificateur de révision arabe avec qui parler — ou à qui donner ses devoirs."
     },
     "folia": {
       "sub": "TanStack Start · Cloudflare Workers · D1 · R2",
@@ -225,7 +217,7 @@
     "location": "Tunis, Tunisie"
   },
   "strip": {
-    "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 tests|GameStore TN · RTL|BudgetIQ · Gemini|Folia · bibliothèque privée|Nouara · Angular + Laravel"
+    "items": "Cast n Cue · Cloudflare D1|Crypto & Stocks · Rust|GameStore TN · RTL|BudgetIQ · Gemini|Folia · bibliothèque privée|Nouara · Angular + Laravel"
   },
   "cv": {
     "download": "Télécharger le CV",
