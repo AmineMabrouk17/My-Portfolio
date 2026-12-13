@@ -50,7 +50,7 @@ export const contact = {
   githubLabel: "github.com/AmineMabrouk17",
   linkedin: "https://www.linkedin.com/in/amine-mabrouk",
   linkedinLabel: "linkedin.com/in/amine-mabrouk",
-  siteLabel: "my-portfolio-seven-chi-94.vercel.app",
+  siteLabel: "aminemabrouk.vercel.app",
 } as const;
 
 export const skillGroups: readonly SkillGroup[] = [

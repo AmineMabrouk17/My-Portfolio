@@ -29,7 +29,7 @@ export default function WordmarkHero() {
   const word = t("wordmark.word") || "AMINE";
   const left = ["left1", "left2", "left3", "left4"].map((k) => t(`wordmark.${k}`));
   const right = ["right1", "right2", "right3", "right4"].map((k) => t(`wordmark.${k}`));
-  const strip = ["strip1", "strip2", "strip3", "strip4", "strip5", "strip6"].map((k) =>
+  const strip = ["strip1", "strip2", "strip3", "strip5", "strip6"].map((k) =>
     t(`wordmark.${k}`),
   );
 
