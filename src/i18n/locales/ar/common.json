@@ -14,12 +14,12 @@
   },
   "hero": {
     "tag": "متاح للدوام الكامل عن بُعد والعمل الحر · تونس · UTC+1",
-    "headline": "بنيت بوت امتحانات عربياً، ومتجراً على Stripe، ولوحة مالية بالذكاء الاصطناعي،",
+    "headline": "بنيت سوقاً عربياً أولاً، ولوحة مالية بالذكاء الاصطناعي، ومكتبة قراءة خاصة،",
     "headlineAccent": "من البداية إلى النهاية.",
     "portraitAlt": "صورة أمين مبروك، مضاءة من الجانب في الغرفة الداكنة.",
     "role": "مطور Full Stack — Angular · Laravel · Next.js · Python",
     "cta1": "مناقشة مشروعك",
-    "cta2": "عرض المشاريع السبعة"
+    "cta2": "عرض المشاريع الستة"
   },
   "wordmark": {
     "word": "AMINE",
@@ -48,9 +48,9 @@
   "about": {
     "num": "01 / نبذة عني",
     "h2": "مهندس يُنجز.",
-    "sub": "سبعة منتجات مُسلّمة: منصات ويب متكاملة وبوت تيليغرام ومكتبة قراءة خاصة.",
-    "bio": "أبني المنتجات من البداية إلى النهاية — قاعدة البيانات، الواجهة البرمجية، الواجهة الرسومية، والنشر. RakT3adiBot مخطط مراجعة عربي أولاً يقرأ الدوفوارات المصوّرة ويفهم التونسي، بـ130 اختباراً ومجدول دوري كل 30 ثانية وسبع نسخ احتياطية متبادلة؛ Cast n Cue يعمل على Cloudflare Workers وD1؛ وBudgetIQ يحوّل Gemini إلى لوحة مالية حيّة: يخفّض التوجيه البديل تكاليف الـAPI بنسبة 40% ويصنّف المعاملات في الوقت الفعلي. تقنيات مختلفة، ومعيار واحد.",
-    "marquee": "RakT3adiBot · 130 اختباراً • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · مكتبة خاصة"
+    "sub": "ستة منتجات مُسلّمة: منصات ويب متكاملة ولوحة مالية بالذكاء الاصطناعي ومكتبة قراءة خاصة.",
+    "bio": "أبني المنتجات من البداية إلى النهاية — قاعدة البيانات، الواجهة البرمجية، الواجهة الرسومية، والنشر. Cast n Cue يعمل على Cloudflare Workers وD1؛ وBudgetIQ يحوّل Gemini إلى لوحة مالية حيّة: يخفّض التوجيه البديل تكاليف الـAPI بنسبة 40% ويصنّف المعاملات في الوقت الفعلي؛ وGameStore TN يقدّم سوقاً عربياً أولاً بواجهة RTL؛ وFolia يحفظ مكتبة قراءة خاصة على Workers وR2. تقنيات مختلفة، ومعيار واحد.",
+    "marquee": "Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · R2 • Crypto · Rust"
   },
   "skills": {
     "num": "02 / المهارات",
@@ -67,8 +67,8 @@
       "backend": "API بـRust axum · Laravel REST في Infraway",
       "databases": "ترحيلات D1 · مصادقة Supabase",
       "devops": "CI إلزامي على 6 مستودعات · 5 خدمات systemd",
-      "ai": "سلسلة بدائل في BudgetIQ · رؤية RakT3adiBot",
-      "testing": "130 اختبار pytest · E2E عبر Playwright"
+      "ai": "توجيه بديل في BudgetIQ · ذكاء متعدد النماذج في Crypto",
+      "testing": "أجنحة pytest · E2E عبر Playwright"
     }
   },
   "exp": {
@@ -95,7 +95,7 @@
   "proj": {
     "num": "04 / المشاريع",
     "h2": "ما أنجزته.",
-    "sub": "سبعة مشاريع — منصات ويب وبوت تيليغرام ومكتبة قراءة خاصة. كل بطاقة تحمل دراسة الحالة والتقنيات ورابطاً مباشراً أو طريقة للسؤال عنها.",
+    "sub": "ستة مشاريع — منصات ويب ولوحة مالية بالذكاء الاصطناعي ومكتبة قراءة خاصة. كل بطاقة تحمل دراسة الحالة والتقنيات ورابطاً مباشراً أو طريقة للسؤال عنها.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · قاعدة بيانات D1",
       "title": "Cast n Cue — تتبع الأفلام والمسلسلات",
@@ -217,7 +217,7 @@
     "location": "تونس، تونس"
   },
   "strip": {
-    "items": "Cast n Cue · Cloudflare D1|RakT3adiBot · 130 اختباراً|GameStore TN · RTL|BudgetIQ · Gemini|Folia · مكتبة خاصة|Nouara · Angular + Laravel"
+    "items": "Cast n Cue · Cloudflare D1|Crypto & Stocks · Rust|GameStore TN · RTL|BudgetIQ · Gemini|Folia · مكتبة خاصة|Nouara · Angular + Laravel"
   },
   "cv": {
     "download": "تحميل السيرة الذاتية",
