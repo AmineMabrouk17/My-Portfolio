@@ -49,7 +49,7 @@
     "num": "01 / ABOUT",
     "h2": "Engineer who ships.",
     "sub": "Seven shipped products: full-stack web platforms, a Telegram bot and a private reading library.",
-    "bio": "I build products end to end — schema, API, interface, deploy. RakT3adiBot is an Arabic-first exam planner that reads photographed homework and takes plain Tunisian Arabic, with 130 tests, an idempotent 30-second scheduler and seven rotating backups; Cast n Cue runs on Cloudflare Workers and D1; BudgetIQ puts Gemini inside a live finance dashboard. Different stacks, one standard.",
+    "bio": "I build products end to end — schema, API, interface, deploy. RakT3adiBot is an Arabic-first exam planner that reads photographed homework and takes plain Tunisian Arabic, with 130 tests, an idempotent 30-second scheduler and seven rotating backups; Cast n Cue runs on Cloudflare Workers and D1; BudgetIQ turns Gemini into a live finance dashboard where fallback routing cuts API costs by 40% and transactions are categorized in real time. Different stacks, one standard.",
     "marquee": "RakT3adiBot · 130 tests • Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · private library"
   },
   "skills": {
@@ -119,14 +119,6 @@
       "solution": "Built an open-source finance manager with Supabase auth, real-time dashboards, category charts, daily quotes, and a Gemini AI chatbot that parses natural language to suggest transactions.",
       "result": "A planner where chatting in plain language instantly captures expenses and income into an interactive dashboard.",
       "one": "Log spending by chatting with an AI."
-    },
-    "rakt3adi": {
-      "sub": "Python · Telegram Bot API · Gemini · SQLite",
-      "title": "RakT3adiBot — Exam Revision Planner",
-      "problem": "Revision plans live in notes and group chats, so exam dates quietly slip — and a photographed devoir has to be retyped before it can be planned at all.",
-      "solution": "Built an Arabic-first Telegram bot that takes plain Tunisian Arabic, French or English, resolves it to one allowlisted action and waits for a confirm tap — Gemini primary, NVIDIA fallback, every call logged. A photo or PDF becomes a verbatim transcript, a summary, review questions, or an exam card in one tap. J-2 and J-1 reminders, a morning dua, an idempotent 30-second scheduler, seven rotating SQLite backups, and an invite-only admin panel for users, templates and stats.",
-      "result": "Students chat, snap a page from a textbook, and revise from one thread; 130 tests cover the flows end to end.",
-      "one": "An Arabic revision planner you can talk to — or hand your homework."
     },
     "folia": {
       "sub": "TanStack Start · Cloudflare Workers · D1 · R2",
@@ -238,7 +230,7 @@
     "en": "English",
     "fr": "French",
     "doc": {
-      "summary": "I build products end to end — schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1, BudgetIQ puts Gemini inside a live finance dashboard, the crypto dashboard streams Binance and Yahoo Finance data in real time, and Smart-Paste turns the clipboard into a private notebook. Different stacks, one standard.",
+      "summary": "I build products end to end — schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1, BudgetIQ turns Gemini into a live finance dashboard where fallback routing cuts API costs by 40% and transactions are categorized in real time, the crypto dashboard streams Binance and Yahoo Finance data in real time, and Smart-Paste turns the clipboard into a private notebook. Different stacks, one standard.",
       "experience": "Experience",
       "projects": "Selected projects",
       "skills": "Skills",

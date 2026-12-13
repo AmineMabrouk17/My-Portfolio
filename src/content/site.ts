@@ -174,20 +174,6 @@ export const projects: readonly ProjectEntry[] = [
     screenshot: "/projects/budgetiq.webp",
   },
   {
-    slug: "rakt3adi",
-    tags: [
-      "Python",
-      "python-telegram-bot",
-      "Gemini API",
-      "PyMuPDF",
-      "SQLite",
-      "Systemd",
-      "pytest",
-      "GitHub Actions",
-    ],
-    screenshot: "/projects/rakt3adi.webp",
-  },
-  {
     slug: "folia",
     tags: [
       "TanStack Start",
