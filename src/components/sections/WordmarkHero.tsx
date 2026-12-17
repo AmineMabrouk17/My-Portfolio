@@ -17,7 +17,7 @@ import styles from "./wordmark-hero.module.css";
  */
 const liveWork = [
   { key: "proj.castcue.title", href: "https://cast-cue.cast-cue.workers.dev" },
-  { key: "proj.budgetiq.title", href: "https://budgetiq-two.vercel.app" },
+  { key: "proj.budgetiq.title", href: "https://budget-iq-smoky.vercel.app" },
   { key: "proj.crypto.title", href: "https://crypto-stocks-web-taupe.vercel.app" },
 ];
 

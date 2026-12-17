@@ -169,7 +169,7 @@ export const projects: readonly ProjectEntry[] = [
       "DaisyUI",
       "Recharts",
     ],
-    link: "https://budgetiq-two.vercel.app",
+    link: "https://budget-iq-smoky.vercel.app",
     source: "https://github.com/AmineMabrouk17/BudgetIQ",
     screenshot: "/projects/budgetiq.webp",
   },
