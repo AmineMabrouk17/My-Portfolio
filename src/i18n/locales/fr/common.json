@@ -29,20 +29,7 @@
     "location": "Tunis, Tunisie",
     "availability": "Ouvert au télétravail à temps plein et au freelance",
     "headline": "Amine Mabrouk, développeur full stack. Je construis et livre des plateformes web et des bots de bout en bout.",
-    "left1": "Full-stack",
-    "left2": "Plateformes web",
-    "left3": "Fonctionnalités IA",
-    "left4": "De bout en bout",
-    "right1": "Next.js",
-    "right2": "Laravel",
-    "right3": "Cloudflare",
-    "right4": "Supabase",
-    "summary": "Je construis des applications web, des tableaux de bord et des MVP propulsés par l'IA pour des fondateurs de SaaS et des petites équipes produit. Vous décrivez le produit, et je le livre testé et déployé : schéma, API, UI, paiements, CI, une seule personne responsable du dépôt vide à l'URL en ligne.",
-    "strip1": "Cast n Cue",
-    "strip2": "BudgetIQ",
-    "strip3": "Crypto & Stocks",
-    "strip5": "Next.js",
-    "strip6": "Cloudflare"
+    "summary": "Je construis des applications web, des tableaux de bord et des MVP propulsés par l'IA pour des fondateurs de SaaS et des petites équipes produit. Vous décrivez le produit, et je le livre testé et déployé : schéma, API, UI, paiements, CI, une seule personne responsable du dépôt vide à l'URL en ligne."
   },
   "about": {
     "num": "01 / À PROPOS",

@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import Providers from "./providers";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
+import Preloader from "@/components/layout/Preloader";
 
 const instrument = Instrument_Sans({
   subsets: ["latin"],
@@ -105,6 +106,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body suppressHydrationWarning>
+        <Preloader />
         <ScrollProgress className="bg-[var(--color-accent)]" />
         <Providers>{children}</Providers>
       </body>
