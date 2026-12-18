@@ -108,7 +108,7 @@
       "title": "GameStore TN — Marketplace de comptes gaming",
       "problem": "En Tunisie, les comptes de jeux s'achètent et se vendent via des posts Facebook dispersés et des conversations WhatsApp, sans annonce, prix ni disponibilité au même endroit.",
       "solution": "Construction d'une marketplace bilingue arabe/français sur Cloudflare Workers + D1 : catalogue filtrable, mises en page RTL et LTR, badges de disponibilité, passage vers WhatsApp avec message pré-rempli, et console d'administration avec CRUD complet et passage en « vendu » en un clic.",
-      "result": "Une marketplace locale alignée sur la réalité des paiements ici — annonces à jour, et chaque achat démarre par un message déjà rédigé.",
+      "result": "Une marketplace locale alignée sur la réalité des paiements ici : annonces à jour, et chaque achat démarre par un message déjà rédigé.",
       "one": "Une marketplace arabe-first pour les comptes gaming en Tunisie."
     },
     "budgetiq": {
@@ -133,7 +133,7 @@
       "problem": "Un tableau, un graphique ou un extrait copié meurt souvent dans le presse-papiers : les applis de notes demandent de choisir un type de bloc ou un éditeur, et l'étape d'enregistrement s'oublie.",
       "solution": "Développement d'une app React 19 + Vite autour d'un seul geste : coller n'importe où. Un moteur global détecte le Markdown, le HTML ou une image, l'affiche en bloc et l'enregistre automatiquement dans Supabase après 600 ms. Le HTML collé s'exécute dans une iframe isolée avec scripts pour garder les graphiques interactifs ; les pages sont cloisonnées par RLS et les images vivent dans un bucket privé derrière des URLs signées d'une heure.",
       "result": "Un carnet sans bouton Enregistrer ni sélecteur de format : le presse-papiers est toute l'entrée, et chaque bloc reste privé pour son propriétaire sur tous ses appareils.",
-      "one": "Collez du Markdown, du HTML ou une image — c'est un bloc sauvegardé."
+      "one": "Collez du Markdown, du HTML ou une image : c'est un bloc sauvegardé."
     },
     "demo": "Voir la démo",
     "source": "Code Source",
@@ -190,7 +190,7 @@
       "budget": "Budget estimé",
       "budgetPlaceholder": "ex. 1 000 – 5 000 €",
       "message": "Que construisez-vous ?",
-      "messagePlaceholder": "ex. un parcours de réservation pour un cabinet dentaire à Lyon, en ligne en mars — Next.js + Postgres",
+      "messagePlaceholder": "ex. un parcours de réservation pour un cabinet dentaire à Lyon, en ligne en mars. Next.js + Postgres",
       "submit": "Envoyer le message",
       "subject": "Demande via portfolio",
       "sentTitle": "Votre client mail devrait s'être ouvert",
