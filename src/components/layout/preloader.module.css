@@ -1,0 +1,150 @@
+/* The Pour: the wordmark as a vessel, filled bottom-up with the ember ramp. */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 420ms var(--ease-out),
+    visibility 420ms var(--ease-out);
+}
+
+.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--color-muted-2);
+}
+
+.corner[data-corner="tl"] {
+  top: 40px;
+  left: 48px;
+  color: var(--color-text);
+}
+
+.corner[data-corner="tr"] {
+  top: 40px;
+  right: 48px;
+}
+
+.corner[data-corner="bl"] {
+  bottom: 40px;
+  left: 48px;
+}
+
+.corner[data-corner="br"] {
+  bottom: 40px;
+  right: 48px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.wordmark {
+  position: relative;
+  font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(56px, 10.4vw, 150px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.outline,
+.pour {
+  display: block;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.pour {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    var(--color-accent-dim),
+    var(--color-accent) 55%,
+    var(--color-accent-2)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  clip-path: inset(calc(100% - var(--fill, 0%)) 0 0 0);
+}
+
+.railWrap {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.rail {
+  position: relative;
+  width: min(800px, 56vw);
+  height: 14px;
+}
+
+.railBase {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 1px;
+  background: var(--color-border-2);
+}
+
+.railFill {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.tick {
+  position: absolute;
+  top: 3px;
+  width: 1px;
+  height: 7px;
+  background: color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+
+.percent {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  min-width: 4ch;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .corner {
+    display: none;
+  }
+
+  .railWrap {
+    margin-top: 64px;
+  }
+}
