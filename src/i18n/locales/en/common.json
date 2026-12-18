@@ -28,7 +28,7 @@
     "role": "Full Stack Developer",
     "location": "Tunis, Tunisia",
     "availability": "Open to remote full-time & freelance",
-    "headline": "Amine Mabrouk, full-stack developer. I build and ship web platforms, bots, and products end to end.",
+    "headline": "Amine Mabrouk, full-stack developer. I build and ship web platforms and bots end to end.",
     "left1": "Full-stack",
     "left2": "Web platforms",
     "left3": "AI Features",
@@ -37,7 +37,7 @@
     "right2": "Laravel",
     "right3": "Cloudflare",
     "right4": "Supabase",
-    "summary": "I build web apps, dashboards and AI-powered MVPs for SaaS founders and small product teams. You describe the product; I ship it tested and deployed — schema, API, UI, payments, CI, one person accountable from empty repo to live URL.",
+    "summary": "I build web apps, dashboards and AI-powered MVPs for SaaS founders and small product teams. You describe the product, and I ship it tested and deployed: schema, API, UI, payments, CI, with one person accountable from the empty repo to the live URL.",
     "strip1": "Cast n Cue",
     "strip2": "BudgetIQ",
     "strip3": "Crypto & Stocks",
@@ -48,13 +48,13 @@
     "num": "01 / ABOUT",
     "h2": "Engineer who ships.",
     "sub": "Six shipped products: full-stack web platforms, an AI finance dashboard and a private reading library.",
-    "bio": "I build products end to end — schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1; BudgetIQ turns Gemini into a live finance dashboard where fallback routing cuts API costs by 40% and transactions are categorized in real time; GameStore TN ships an Arabic-first RTL marketplace; Folia keeps a private reading library on Workers and R2. Different stacks, one standard.",
+    "bio": "I build products end to end: schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1; BudgetIQ turns Gemini into a live finance dashboard where fallback routing cuts API costs by 40% and transactions are categorized in real time; GameStore TN ships an Arabic-first RTL marketplace; Folia keeps a private reading library on Workers and R2.",
     "marquee": "Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · R2 • Crypto · Rust"
   },
   "skills": {
     "num": "02 / SKILLS",
     "h2": "Technical toolkit.",
-    "sub": "TypeScript, Python, and Rust — from the interface down to the deploy pipeline.",
+    "sub": "TypeScript, Python, and Rust, from the interface down to the deploy pipeline.",
     "frontend": "Frontend",
     "backend": "Backend & APIs",
     "databases": "Databases",
@@ -73,19 +73,19 @@
   "exp": {
     "num": "03 / EXPERIENCE",
     "h2": "Career timeline.",
-    "sub": "From engineering intern to Full Stack Developer — building and maintaining production web applications at Infraway.",
+    "sub": "I went from engineering intern to Full Stack Developer at Infraway, where I build and maintain production web applications.",
     "job1": {
       "title": "Full Stack Developer",
       "desc": "Nouara Platform — Operations & Management Dashboard",
       "b1": "Developed and maintained full-stack features using Angular for the frontend and Laravel (PHP) for the backend REST APIs",
-      "b2": "Handled end-to-end delivery of platform features — from database schema changes to frontend UI integration and production deployments",
-      "b3": "Enforced code quality and maintainability using structured Git / GitHub workflows, code reviews, and modular component architecture",
+      "b2": "Shipped platform features end to end, from database schema changes to frontend UI integration and production deployments",
+      "b3": "Kept the code maintainable with Git/GitHub workflows, code reviews, and modular components",
       "date": "Jul 2025 – Present"
     },
     "job2": {
       "title": "Software Engineering Intern",
       "desc": "Infrastructure & Metrics Dashboard",
-      "b1": "Built foundational experience in backend web development, learning how to design and consume REST APIs",
+      "b1": "Learned backend web development by designing and consuming REST APIs",
       "b2": "Connected a Python / Flask backend with a MySQL database to query and serve system metrics",
       "b3": "Configured Grafana dashboards to visualize database queries and monitor internal server metrics",
       "date": "Jul 2023 – Aug 2023"
@@ -94,13 +94,13 @@
   "proj": {
     "num": "04 / PROJECTS",
     "h2": "Things I've shipped.",
-    "sub": "Six projects — web platforms, an AI finance dashboard and a private reading library. Every card carries the case study, the stack, and a live link or a way to ask about it.",
+    "sub": "Six projects: web platforms, an AI finance dashboard and a private reading library. Every card has the case study, the stack, and a live link or a way to ask about it.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · D1 Database",
       "title": "Cast n Cue — Movie & TV Tracker",
       "problem": "Juggling a dozen shows at once means losing track of where you stopped, what airs next, and what's worth watching.",
       "solution": "Built an episode-level media tracker on Cloudflare Workers + D1 with TMDB/Trakt/TVmaze search, half-star ratings, private autosaved notes, watchlist roulette, and Google sign-in via Better Auth.",
-      "result": "A private-by-design, free app that bookmarks movies, series, and episodes — so your watchlist and progress are always one click away.",
+      "result": "A free app that bookmarks movies, series and episodes, and keeps your watchlist and progress private and one click away.",
       "one": "Episode-level tracking for every show you follow."
     },
     "gamestore": {
@@ -108,15 +108,15 @@
       "title": "GameStore TN — Gaming Accounts Marketplace",
       "problem": "Tunisian gamers buy and sell game accounts through scattered Facebook posts and WhatsApp chats, with no listing, price, or availability in one place.",
       "solution": "Built a bilingual Arabic/French marketplace on Cloudflare Workers + D1: a filterable catalog, RTL and LTR layouts, availability badges, a WhatsApp hand-off that pre-fills the listing, and an admin console with full CRUD and one-click mark-as-sold.",
-      "result": "A local marketplace that matches how payments actually happen here — listings stay current, and every purchase starts from a message that is already written.",
+      "result": "A local marketplace that matches how payments work here: listings stay current, and every purchase starts from a message that is already written.",
       "one": "An Arabic-first marketplace for Tunisian gaming accounts."
     },
     "budgetiq": {
       "sub": "Next.js · Gemini AI · Supabase · Analytics",
       "title": "BudgetIQ — AI Budget Planner",
-      "problem": "Managing personal finances across salary, expenses, and assets is fragmented, and most tools offer no intelligent way to log spending.",
+      "problem": "Managing personal finances across salary, expenses, and assets is fragmented, and most tools offer no simple way to log spending.",
       "solution": "Built an open-source finance manager with Supabase auth, real-time dashboards, category charts, daily quotes, and a Gemini AI chatbot that parses natural language to suggest transactions.",
-      "result": "A planner where chatting in plain language instantly captures expenses and income into an interactive dashboard.",
+      "result": "A planner where chatting in plain language captures expenses and income into a live dashboard.",
       "one": "Log spending by chatting with an AI."
     },
     "folia": {
@@ -124,16 +124,16 @@
       "title": "Folia — Private Reading Library",
       "problem": "Reading progress, highlights and bookmarks scatter across apps and devices, and most readers either lock you to one store or move your library into someone else's cloud.",
       "solution": "Built a full-stack TanStack Start app on Cloudflare Workers: a D1 library through Drizzle for books, chapters, highlights, bookmarks and progress, private PDF uploads capped at 20 MB in R2 opened in the browser's native viewer, optimistic TanStack Query mutations, light/sepia/dark page and reader themes, keyboard shortcuts, and notes exported as a text file.",
-      "result": "A calm, private home for your books where every highlight, bookmark and page position follows you between devices — and the PDF stays yours.",
-      "one": "A calm, private home for every book you own."
+      "result": "A private library where every highlight, bookmark and page position follows you between devices, and the PDF stays yours.",
+      "one": "A private library for your books and PDFs."
     },
     "smartpaste": {
       "sub": "React 19 · Vite · Supabase · Tailwind CSS",
       "title": "Smart-Paste Notebook — Clipboard-First Notes",
       "problem": "A copied table, chart, or snippet usually dies in the clipboard: note apps ask you to pick a block type or an editor, and the save step is easy to forget.",
       "solution": "Built a React 19 + Vite app around one gesture: paste anywhere and a global engine detects Markdown, HTML, or an image, renders it as a block, and auto-saves to Supabase after 600 ms. Pasted HTML runs in a sandboxed iframe with scripts so live charts keep working; pages are isolated by row-level security and images live in a private bucket behind one-hour signed URLs.",
-      "result": "A notebook with no Save button and no format picker — the clipboard is the whole input, and every block stays private to its owner across devices.",
-      "one": "Paste Markdown, HTML, or an image — it becomes a saved block."
+      "result": "A notebook with no Save button and no format picker: the clipboard is the whole input, and every block stays private to its owner across devices.",
+      "one": "Paste Markdown, HTML, or an image: it becomes a saved block."
     },
     "demo": "View Live Demo",
     "source": "Source Code",
@@ -155,9 +155,9 @@
     "crypto": {
       "sub": "Next.js · Real-Time WebSockets · Turborepo",
       "title": "Crypto & Stocks Dashboard",
-      "problem": "Accessing real-time financial intelligence requires juggling multiple disjointed platforms with no unified view or AI-powered analysis. Most dashboards specialize in one asset class.",
-      "solution": "Built a unified dashboard blending Binance WebSocket streams (crypto) with Yahoo Finance polling (stocks/ETFs) under a single data model, with TradingView-style charts, SWR-cached edge data fetching, 7 free built-in AI models plus BYOK (Gemini, Groq, OpenAI, Anthropic), crowd-sourced prediction voting resolved every 5 minutes, and browser-native price alerts.",
-      "result": "A single-pane-of-glass platform with reconnects and backfills the stream on drop, with SWR-cached REST for equities, chart type toggle (area/candlestick), multilingual AI assistant grounded in live market data, CSV export, and real-time crowd sentiment predictions.",
+      "problem": "Crypto and stock data sit on separate platforms, with no single view or AI analysis across both. Most dashboards specialize in one asset class.",
+      "solution": "Built one dashboard for Binance WebSocket streams (crypto) and Yahoo Finance polling (stocks/ETFs) under a single data model: TradingView-style charts, SWR-cached edge fetching, 7 free built-in AI models plus BYOK (Gemini, Groq, OpenAI, Anthropic), crowd-sourced prediction voting resolved every 5 minutes, and browser-native price alerts.",
+      "result": "One dashboard that reconnects and backfills the stream when it drops, with SWR-cached REST for equities, a chart toggle (area or candlestick), a multilingual AI assistant grounded in live market data, CSV export, and real-time crowd sentiment predictions.",
       "one": "Live crypto and equities in one dashboard."
     },
     "ask": "Ask about this build",
@@ -190,7 +190,7 @@
       "budget": "Estimated budget",
       "budgetPlaceholder": "e.g. $1,000 – $5,000",
       "message": "What are you building?",
-      "messagePlaceholder": "e.g. a booking flow for a dental clinic in Lyon, live by March — Next.js + Postgres",
+      "messagePlaceholder": "e.g. a booking flow for a dental clinic in Lyon, live by March. Next.js + Postgres",
       "submit": "Send message",
       "subject": "Portfolio inquiry",
       "sentTitle": "Your mail app should have opened",
@@ -229,7 +229,7 @@
     "en": "English",
     "fr": "French",
     "doc": {
-      "summary": "I build products end to end — schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1, BudgetIQ puts Gemini inside a live finance dashboard, the crypto dashboard streams Binance and Yahoo Finance data in real time, and Smart-Paste turns the clipboard into a private notebook. Different stacks, one standard.",
+      "summary": "I build products end to end: schema, API, interface, deploy. Cast n Cue runs on Cloudflare Workers and D1, BudgetIQ puts Gemini inside a live finance dashboard, the crypto dashboard streams Binance and Yahoo Finance data in real time, and Smart-Paste turns the clipboard into a private notebook.",
       "experience": "Experience",
       "projects": "Selected projects",
       "skills": "Skills",

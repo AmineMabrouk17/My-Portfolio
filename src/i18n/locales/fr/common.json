@@ -28,7 +28,7 @@
     "role": "Développeur Full Stack",
     "location": "Tunis, Tunisie",
     "availability": "Ouvert au télétravail à temps plein et au freelance",
-    "headline": "Amine Mabrouk, développeur full stack. Je construis et livre des plateformes web, des bots et des produits de bout en bout.",
+    "headline": "Amine Mabrouk, développeur full stack. Je construis et livre des plateformes web et des bots de bout en bout.",
     "left1": "Full-stack",
     "left2": "Plateformes web",
     "left3": "Fonctionnalités IA",
@@ -37,7 +37,7 @@
     "right2": "Laravel",
     "right3": "Cloudflare",
     "right4": "Supabase",
-    "summary": "Je construis des applications web, des tableaux de bord et des MVP propulsés par l'IA pour des fondateurs de SaaS et des petites équipes produit. Vous décrivez le produit ; je le livre testé et déployé — schéma, API, UI, paiements, CI, une seule personne responsable du dépôt vide à l'URL en ligne.",
+    "summary": "Je construis des applications web, des tableaux de bord et des MVP propulsés par l'IA pour des fondateurs de SaaS et des petites équipes produit. Vous décrivez le produit, et je le livre testé et déployé : schéma, API, UI, paiements, CI, une seule personne responsable du dépôt vide à l'URL en ligne.",
     "strip1": "Cast n Cue",
     "strip2": "BudgetIQ",
     "strip3": "Crypto & Stocks",
@@ -48,13 +48,13 @@
     "num": "01 / À PROPOS",
     "h2": "Ingénieur qui livre.",
     "sub": "Six produits livrés : plateformes web full-stack, un tableau de bord financier IA et une bibliothèque de lecture privée.",
-    "bio": "Je construis des produits de bout en bout — schéma, API, interface, déploiement. Cast n Cue tourne sur Cloudflare Workers et D1 ; BudgetIQ transforme Gemini en tableau de bord financier où le routage de repli réduit les coûts d'API de 40 % et les transactions sont catégorisées en temps réel ; GameStore TN livre une marketplace RTL arabe-first ; Folia héberge une bibliothèque de lecture privée sur Workers et R2. Des stacks différentes, un seul standard.",
+    "bio": "Je construis des produits de bout en bout : schéma, API, interface, déploiement. Cast n Cue tourne sur Cloudflare Workers et D1 ; BudgetIQ transforme Gemini en tableau de bord financier où le routage de repli réduit les coûts d'API de 40 % et les transactions sont catégorisées en temps réel ; GameStore TN livre une marketplace RTL arabe-first ; Folia héberge une bibliothèque de lecture privée sur Workers et R2.",
     "marquee": "Cast n Cue · Cloudflare D1 • GameStore TN · RTL • BudgetIQ · Gemini • Folia · R2 • Crypto · Rust"
   },
   "skills": {
     "num": "02 / COMPÉTENCES",
     "h2": "Boîte à outils technique.",
-    "sub": "TypeScript, Python et Rust — de l'interface jusqu'au pipeline de déploiement.",
+    "sub": "TypeScript, Python et Rust, de l'interface jusqu'au pipeline de déploiement.",
     "frontend": "Frontend",
     "backend": "Backend & API",
     "databases": "Bases de données",
@@ -73,19 +73,19 @@
   "exp": {
     "num": "03 / EXPÉRIENCE",
     "h2": "Parcours professionnel.",
-    "sub": "De stagiaire ingénieur à développeur Full Stack — je construis et maintiens des applications web de production chez Infraway.",
+    "sub": "Je suis passé de stagiaire ingénieur à développeur Full Stack chez Infraway, où je construis et maintiens des applications web de production.",
     "job1": {
       "title": "Développeur Full Stack",
       "desc": "Plateforme Nouara — Tableau de bord des opérations et de la gestion",
       "b1": "Développement et maintenance de fonctionnalités full-stack avec Angular pour le frontend et Laravel (PHP) pour les APIs REST du backend",
-      "b2": "Livraison de bout en bout des fonctionnalités de la plateforme — des changements de schéma de base de données à l'intégration de l'interface, jusqu'au déploiement en production",
-      "b3": "Garantir la qualité et la maintenabilité du code grâce à des workflows Git / GitHub structurés, des revues de code et une architecture par composants modulaires",
+      "b2": "Livraison des fonctionnalités de la plateforme de bout en bout, des changements de schéma de base de données à l'intégration de l'interface et au déploiement en production",
+      "b3": "Code maintenu grâce à des workflows Git/GitHub, des revues de code et des composants modulaires",
       "date": "juil. 2025 – aujourd’hui"
     },
     "job2": {
       "title": "Stagiaire en Génie Logiciel",
       "desc": "Tableau de bord Infrastructure & Métriques",
-      "b1": "Acquis une expérience fondatrice en développement backend, en apprenant à concevoir et consommer des APIs REST",
+      "b1": "Appris le développement backend en concevant et consommant des APIs REST",
       "b2": "Connecté un backend Python / Flask à une base de données MySQL pour interroger et servir les métriques système",
       "b3": "Configuré des tableaux de bord Grafana pour visualiser les requêtes de base de données et superviser les métriques serveur internes",
       "date": "juil. 2023 – août 2023"
@@ -94,13 +94,13 @@
   "proj": {
     "num": "04 / PROJETS",
     "h2": "Ce que j'ai livré.",
-    "sub": "Six projets — plateformes web, un tableau de bord financier IA et une bibliothèque de lecture privée. Chaque carte porte l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
+    "sub": "Six projets : plateformes web, un tableau de bord financier IA et une bibliothèque de lecture privée. Chaque carte contient l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · Base D1",
       "title": "Cast n Cue — Suivi de films & séries",
       "problem": "Suivre une douzaine de séries à la fois signifie perdre la trace de où vous en êtes, de ce qui sort ensuite et de ce qui vaut la peine d'être regardé.",
       "solution": "Développement d'un tracker média au niveau épisode sur Cloudflare Workers + D1 avec recherche TMDB/Trakt/TVmaze, notations en demi-étoiles, notes privées à sauvegarde automatique, roulette de liste de visionnage et connexion Google via Better Auth.",
-      "result": "Une application gratuite et privée par conception qui enregistre films, séries et épisodes — votre liste et votre progression toujours à un clic.",
+      "result": "Une application gratuite qui enregistre films, séries et épisodes, et garde votre liste et votre progression privées et à un clic.",
       "one": "Suivi épisode par épisode de toutes vos séries."
     },
     "gamestore": {
@@ -108,15 +108,15 @@
       "title": "GameStore TN — Marketplace de comptes gaming",
       "problem": "En Tunisie, les comptes de jeux s'achètent et se vendent via des posts Facebook dispersés et des conversations WhatsApp, sans annonce, prix ni disponibilité au même endroit.",
       "solution": "Construction d'une marketplace bilingue arabe/français sur Cloudflare Workers + D1 : catalogue filtrable, mises en page RTL et LTR, badges de disponibilité, passage vers WhatsApp avec message pré-rempli, et console d'administration avec CRUD complet et passage en « vendu » en un clic.",
-      "result": "Une marketplace locale alignée sur la réalité des paiements ici — annonces à jour, et chaque achat démarre par un message déjà rédigé.",
+      "result": "Une marketplace locale alignée sur la réalité des paiements ici : annonces à jour, et chaque achat démarre par un message déjà rédigé.",
       "one": "Une marketplace arabe-first pour les comptes gaming en Tunisie."
     },
     "budgetiq": {
       "sub": "Next.js · Gemini AI · Supabase · Analytics",
       "title": "BudgetIQ — Planificateur budgétaire IA",
-      "problem": "Gérer ses finances personnelles (salaire, dépenses, actifs) est fragmenté, et la plupart des outils n'offrent aucun moyen intelligent de saisir ses dépenses.",
+      "problem": "Gérer ses finances personnelles (salaire, dépenses, actifs) est fragmenté, et la plupart des outils n'offrent aucun moyen simple de saisir ses dépenses.",
       "solution": "Développement d'un gestionnaire financier open-source avec authentification Supabase, tableaux de bord en temps réel, graphiques par catégorie, citations quotidiennes et un chatbot Gemini qui analyse le langage naturel pour proposer des transactions.",
-      "result": "Un planificateur où discuter en langage naturel capture instantanément dépenses et revenus dans un tableau de bord interactif.",
+      "result": "Un planificateur où discuter en langage naturel capture dépenses et revenus dans un tableau de bord en direct.",
       "one": "Enregistrez vos dépenses en discutant avec une IA."
     },
     "folia": {
@@ -124,16 +124,16 @@
       "title": "Folia — Bibliothèque de lecture privée",
       "problem": "La progression de lecture, les surlignages et les signets se dispersent entre applis et appareils, et la plupart des lecteurs vous enferment dans une boutique ou déplacent votre bibliothèque dans le cloud d'un autre.",
       "solution": "Développement d'une app full-stack TanStack Start sur Cloudflare Workers : une bibliothèque D1 via Drizzle pour les livres, chapitres, surlignages, signets et la progression, des PDF privés (20 Mo max) stockés dans R2 et ouverts dans le lecteur natif du navigateur, des mutations optimistes TanStack Query, des thèmes clair/sépia/sombre pour la page et la lecture, des raccourcis clavier et l'export des notes en fichier texte.",
-      "result": "Un chez-soi calme et privé pour vos livres, où chaque surlignage, signet et position de page vous suit d'un appareil à l'autre — et le PDF reste le vôtre.",
-      "one": "Un refuge calme et privé pour chacun de vos livres."
+      "result": "Une bibliothèque privée où chaque surlignage, signet et position de page vous suit d'un appareil à l'autre, et le PDF reste le vôtre.",
+      "one": "Une bibliothèque privée pour vos livres et vos PDF."
     },
     "smartpaste": {
       "sub": "React 19 · Vite · Supabase · Tailwind CSS",
       "title": "Smart-Paste Notebook — Notes par collage",
       "problem": "Un tableau, un graphique ou un extrait copié meurt souvent dans le presse-papiers : les applis de notes demandent de choisir un type de bloc ou un éditeur, et l'étape d'enregistrement s'oublie.",
       "solution": "Développement d'une app React 19 + Vite autour d'un seul geste : coller n'importe où. Un moteur global détecte le Markdown, le HTML ou une image, l'affiche en bloc et l'enregistre automatiquement dans Supabase après 600 ms. Le HTML collé s'exécute dans une iframe isolée avec scripts pour garder les graphiques interactifs ; les pages sont cloisonnées par RLS et les images vivent dans un bucket privé derrière des URLs signées d'une heure.",
-      "result": "Un carnet sans bouton Enregistrer ni sélecteur de format — le presse-papiers est toute l'entrée, et chaque bloc reste privé pour son propriétaire sur tous ses appareils.",
-      "one": "Collez du Markdown, du HTML ou une image — c'est un bloc sauvegardé."
+      "result": "Un carnet sans bouton Enregistrer ni sélecteur de format : le presse-papiers est toute l'entrée, et chaque bloc reste privé pour son propriétaire sur tous ses appareils.",
+      "one": "Collez du Markdown, du HTML ou une image : c'est un bloc sauvegardé."
     },
     "demo": "Voir la démo",
     "source": "Code Source",
@@ -155,9 +155,9 @@
     "crypto": {
       "sub": "Next.js · WebSockets en temps réel · Turborepo",
       "title": "Crypto & Stocks Dashboard",
-      "problem": "Accéder à l'intelligence financière en temps réel nécessite de jongler entre plusieurs plateformes disparates sans vue unifiée ni analyse IA.",
-      "solution": "Construction d'un tableau de bord unifié combinant les flux WebSocket Binance (crypto) avec le polling Yahoo Finance (actions/ETF) sous un modèle de données unique, avec graphiques style TradingView, 7 modèles IA gratuits intégrés plus BYOK, des votes de prédiction participative résolus toutes les 5 minutes, et des alertes de prix natives.",
-      "result": "Une plateforme à guichet unique avec des mises à jour à latence quasi nulle via WebSocket, bascule de type de graphique, assistant IA multilingue ancré dans les données de marché, export CSV, et prédictions de sentiment participatives en temps réel.",
+      "problem": "Crypto et actions vivent sur des plateformes séparées, sans vue unique ni analyse IA des deux. La plupart des tableaux de bord se spécialisent dans une seule classe d'actifs.",
+      "solution": "Construction d'un seul tableau de bord pour les flux WebSocket Binance (crypto) et le polling Yahoo Finance (actions/ETF) sous un modèle de données unique : graphiques style TradingView, 7 modèles IA gratuits intégrés plus BYOK (Gemini, Groq, OpenAI, Anthropic), votes de prédiction participative résolus toutes les 5 minutes, et alertes de prix natives.",
+      "result": "Un tableau de bord qui reconnecte et rattrape le flux en cas de coupure, avec REST mis en cache SWR pour les actions, une bascule de graphique (aire ou chandeliers), un assistant IA multilingue ancré dans les données de marché en direct, l'export CSV, et des prédictions de sentiment participatives en temps réel.",
       "one": "Crypto et actions en direct dans un seul tableau de bord."
     },
     "ask": "Parler de ce projet",
@@ -190,7 +190,7 @@
       "budget": "Budget estimé",
       "budgetPlaceholder": "ex. 1 000 – 5 000 €",
       "message": "Que construisez-vous ?",
-      "messagePlaceholder": "ex. un parcours de réservation pour un cabinet dentaire à Lyon, en ligne en mars — Next.js + Postgres",
+      "messagePlaceholder": "ex. un parcours de réservation pour un cabinet dentaire à Lyon, en ligne en mars. Next.js + Postgres",
       "submit": "Envoyer le message",
       "subject": "Demande via portfolio",
       "sentTitle": "Votre client mail devrait s'être ouvert",
@@ -229,7 +229,7 @@
     "en": "Anglais",
     "fr": "Français",
     "doc": {
-      "summary": "Je construis des produits de bout en bout — schéma, API, interface, déploiement. Cast n Cue tourne sur Cloudflare Workers et D1, BudgetIQ place Gemini dans un tableau de bord financier, le dashboard crypto diffuse en temps réel les données Binance et Yahoo Finance, et Smart-Paste transforme le presse-papiers en carnet privé. Des stacks différentes, un seul standard.",
+      "summary": "Je construis des produits de bout en bout : schéma, API, interface, déploiement. Cast n Cue tourne sur Cloudflare Workers et D1, BudgetIQ place Gemini dans un tableau de bord financier, le dashboard crypto diffuse en temps réel les données Binance et Yahoo Finance, et Smart-Paste transforme le presse-papiers en carnet privé.",
       "experience": "Expérience",
       "projects": "Projets sélectionnés",
       "skills": "Compétences",
