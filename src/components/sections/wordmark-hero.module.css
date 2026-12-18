@@ -591,6 +591,21 @@
   }
 }
 
+/* Short laptop viewports (e.g. 1366x768): the columns sit at a fixed 45% and
+   the foot is pinned to the bottom, so the last label landed on top of the
+   summary. Pull the labels up and tighten them so the two never meet. */
+@media (min-width: 50rem) and (max-height: 56rem) {
+  .col {
+    top: 43%;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .col li {
+    padding-block: 0.15rem;
+  }
+}
+
 /* Tablet portrait still uses the stacked hero, which runs taller than one
    viewport at 768x1024 and cut both hero CTAs in half at the fold. Capping the
    portrait pulls the foot back above 100svh without changing the composition. */
