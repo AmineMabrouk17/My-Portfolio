@@ -29,20 +29,7 @@
     "location": "Tunis, Tunisia",
     "availability": "Open to remote full-time & freelance",
     "headline": "Amine Mabrouk, full-stack developer. I build and ship web platforms and bots end to end.",
-    "left1": "Full-stack",
-    "left2": "Web platforms",
-    "left3": "AI Features",
-    "left4": "End to end",
-    "right1": "Next.js",
-    "right2": "Laravel",
-    "right3": "Cloudflare",
-    "right4": "Supabase",
-    "summary": "I build web apps, dashboards and AI-powered MVPs for SaaS founders and small product teams. You describe the product, and I ship it tested and deployed: schema, API, UI, payments, CI, with one person accountable from the empty repo to the live URL.",
-    "strip1": "Cast n Cue",
-    "strip2": "BudgetIQ",
-    "strip3": "Crypto & Stocks",
-    "strip5": "Next.js",
-    "strip6": "Cloudflare"
+    "summary": "I build web apps, dashboards and AI-powered MVPs for SaaS founders and small product teams. You describe the product, and I ship it tested and deployed: schema, API, UI, payments, CI, with one person accountable from the empty repo to the live URL."
   },
   "about": {
     "num": "01 / ABOUT",
