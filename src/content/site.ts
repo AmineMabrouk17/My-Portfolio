@@ -24,6 +24,8 @@ export interface ProjectEntry {
   link?: string;
   source?: string;
   screenshot: string;
+  /** Looping GIF preview; the screenshot above stays the reduced-motion fallback. */
+  preview: string;
 }
 
 export interface JobEntry {
@@ -126,6 +128,7 @@ export const projects: readonly ProjectEntry[] = [
     link: "https://crypto-stocks-web-taupe.vercel.app",
     source: "https://github.com/AmineMabrouk17/crypto-stocks",
     screenshot: "/projects/crypto-stocks/hero-dashboard.webp",
+    preview: "/projects/crypto-stocks/hero-dashboard.gif",
   },
   {
     slug: "castcue",
@@ -141,6 +144,7 @@ export const projects: readonly ProjectEntry[] = [
     link: "https://cast-cue.cast-cue.workers.dev",
     source: "https://github.com/AmineMabrouk17/Cast-Cue",
     screenshot: "/projects/castncue.webp",
+    preview: "/projects/castcue.gif",
   },
   {
     slug: "gamestore",
@@ -157,6 +161,7 @@ export const projects: readonly ProjectEntry[] = [
     link: "https://gamestore-tn.cast-cue.workers.dev",
     source: "https://github.com/AmineMabrouk17/GameStore-TN",
     screenshot: "/projects/gamestore.webp",
+    preview: "/projects/gamestore.gif",
   },
   {
     slug: "budgetiq",
@@ -172,6 +177,7 @@ export const projects: readonly ProjectEntry[] = [
     link: "https://budget-iq-smoky.vercel.app",
     source: "https://github.com/AmineMabrouk17/BudgetIQ",
     screenshot: "/projects/budgetiq.webp",
+    preview: "/projects/budgetiq.gif",
   },
   {
     slug: "folia",
@@ -187,6 +193,7 @@ export const projects: readonly ProjectEntry[] = [
     ],
     link: "https://folia.cast-cue.workers.dev",
     screenshot: "/projects/folia.webp",
+    preview: "/projects/folia.gif",
   },
   {
     slug: "smartpaste",
@@ -202,6 +209,7 @@ export const projects: readonly ProjectEntry[] = [
     ],
     link: "https://smart-paste-notebook.vercel.app",
     screenshot: "/projects/smart-paste.webp",
+    preview: "/projects/smart-paste.gif",
   },
 ];
 
