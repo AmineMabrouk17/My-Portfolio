@@ -19,6 +19,7 @@ interface Project {
   link?: string;
   source?: string;
   screenshot: string;
+  preview: string;
 }
 
 // One ordered list, one representation: the card and the CV both read the
@@ -37,6 +38,7 @@ const projects: Project[] = projectCatalog.map((project) => ({
   link: project.link,
   source: project.source,
   screenshot: project.screenshot,
+  preview: project.preview,
 }));
 
 function CaseStudyDrawer({
@@ -130,19 +132,26 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         }}
       >
         <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg)]">
-          <img
-            ref={shotRef}
-            src={project.screenshot}
-            alt={`${t(project.titleKey)} — ${t("proj.alt")}`}
-            width={1200}
-            height={800}
-            loading="lazy"
-            decoding="async"
-            onLoad={(e) => {
-              e.currentTarget.dataset.loaded = "true";
-            }}
-            className="project-shot absolute inset-0 h-full w-full object-cover saturate-[.85] transition duration-300 group-hover:saturate-100"
-          />
+          <picture>
+            <source
+              srcSet={project.preview}
+              type="image/gif"
+              media="(prefers-reduced-motion: no-preference)"
+            />
+            <img
+              ref={shotRef}
+              src={project.screenshot}
+              alt={`${t(project.titleKey)} — ${t("proj.alt")}`}
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              onLoad={(e) => {
+                e.currentTarget.dataset.loaded = "true";
+              }}
+              className="project-shot absolute inset-0 h-full w-full object-cover saturate-[.85] transition duration-300 group-hover:saturate-100"
+            />
+          </picture>
           {/* Warm scrim keeps foreign app palettes inside the room at rest;
               full colour is the hover/focus reward — and the resting state on
               touch, where there is no hover (see the `hover: none` rule in
