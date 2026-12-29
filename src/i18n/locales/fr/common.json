@@ -7,7 +7,7 @@
     "contact": "Contact",
     "label": "Navigation principale",
     "menu": "Menu",
-    "home": "Amine Mabrouk — retour en haut",
+    "home": "Amine Mabrouk · retour en haut",
     "backToTop": "Retour en haut",
     "language": "Langue",
     "skip": "Aller au contenu"
@@ -17,7 +17,7 @@
     "headline": "J'ai construit une marketplace arabe-first, un tableau de bord financier IA et une bibliothèque de lecture privée,",
     "headlineAccent": "de bout en bout.",
     "portraitAlt": "Portrait d'Amine Mabrouk, éclairé de côté dans la pièce sombre.",
-    "role": "Développeur Full Stack — Angular · Laravel · Next.js · Python",
+    "role": "Développeur Full Stack | Angular · Laravel · Next.js · Python",
     "cta1": "Discuter de votre projet",
     "cta2": "Voir les 6 projets"
   },
@@ -63,7 +63,7 @@
     "sub": "Je suis passé de stagiaire ingénieur à développeur Full Stack chez Infraway, où je construis et maintiens des applications web de production.",
     "job1": {
       "title": "Développeur Full Stack",
-      "desc": "Plateforme Nouara — Tableau de bord des opérations et de la gestion",
+      "desc": "Plateforme Nouara: Tableau de bord des opérations et de la gestion",
       "b1": "Développement et maintenance de fonctionnalités full-stack avec Angular pour le frontend et Laravel (PHP) pour les APIs REST du backend",
       "b2": "Livraison des fonctionnalités de la plateforme de bout en bout, des changements de schéma de base de données à l'intégration de l'interface et au déploiement en production",
       "b3": "Code maintenu grâce à des workflows Git/GitHub, des revues de code et des composants modulaires",
@@ -84,7 +84,7 @@
     "sub": "Six projets : plateformes web, un tableau de bord financier IA et une bibliothèque de lecture privée. Chaque carte contient l'étude de cas, la stack, et un lien ou un moyen d'en parler.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · Base D1",
-      "title": "Cast n Cue — Suivi de films & séries",
+      "title": "Cast n Cue: Suivi de films & séries",
       "problem": "Suivre une douzaine de séries à la fois signifie perdre la trace de où vous en êtes, de ce qui sort ensuite et de ce qui vaut la peine d'être regardé.",
       "solution": "Développement d'un tracker média au niveau épisode sur Cloudflare Workers + D1 avec recherche TMDB/Trakt/TVmaze, notations en demi-étoiles, notes privées à sauvegarde automatique, roulette de liste de visionnage et connexion Google via Better Auth.",
       "result": "Une application gratuite qui enregistre films, séries et épisodes, et garde votre liste et votre progression privées et à un clic.",
@@ -92,7 +92,7 @@
     },
     "gamestore": {
       "sub": "Next.js · Cloudflare D1 · Arabe RTL",
-      "title": "GameStore TN — Marketplace de comptes gaming",
+      "title": "GameStore TN: Marketplace de comptes gaming",
       "problem": "En Tunisie, les comptes de jeux s'achètent et se vendent via des posts Facebook dispersés et des conversations WhatsApp, sans annonce, prix ni disponibilité au même endroit.",
       "solution": "Construction d'une marketplace bilingue arabe/français sur Cloudflare Workers + D1 : catalogue filtrable, mises en page RTL et LTR, badges de disponibilité, passage vers WhatsApp avec message pré-rempli, et console d'administration avec CRUD complet et passage en « vendu » en un clic.",
       "result": "Une marketplace locale alignée sur la réalité des paiements ici : annonces à jour, et chaque achat démarre par un message déjà rédigé.",
@@ -100,7 +100,7 @@
     },
     "budgetiq": {
       "sub": "Next.js · Gemini AI · Supabase · Analytics",
-      "title": "BudgetIQ — Planificateur budgétaire IA",
+      "title": "BudgetIQ: Planificateur budgétaire IA",
       "problem": "Gérer ses finances personnelles (salaire, dépenses, actifs) est fragmenté, et la plupart des outils n'offrent aucun moyen simple de saisir ses dépenses.",
       "solution": "Développement d'un gestionnaire financier open-source avec authentification Supabase, tableaux de bord en temps réel, graphiques par catégorie, citations quotidiennes et un chatbot Gemini qui analyse le langage naturel pour proposer des transactions.",
       "result": "Un planificateur où discuter en langage naturel capture dépenses et revenus dans un tableau de bord en direct.",
@@ -108,7 +108,7 @@
     },
     "folia": {
       "sub": "TanStack Start · Cloudflare Workers · D1 · R2",
-      "title": "Folia — Bibliothèque de lecture privée",
+      "title": "Folia: Bibliothèque de lecture privée",
       "problem": "La progression de lecture, les surlignages et les signets se dispersent entre applis et appareils, et la plupart des lecteurs vous enferment dans une boutique ou déplacent votre bibliothèque dans le cloud d'un autre.",
       "solution": "Développement d'une app full-stack TanStack Start sur Cloudflare Workers : une bibliothèque D1 via Drizzle pour les livres, chapitres, surlignages, signets et la progression, des PDF privés (20 Mo max) stockés dans R2 et ouverts dans le lecteur natif du navigateur, des mutations optimistes TanStack Query, des thèmes clair/sépia/sombre pour la page et la lecture, des raccourcis clavier et l'export des notes en fichier texte.",
       "result": "Une bibliothèque privée où chaque surlignage, signet et position de page vous suit d'un appareil à l'autre, et le PDF reste le vôtre.",
@@ -116,7 +116,7 @@
     },
     "smartpaste": {
       "sub": "React 19 · Vite · Supabase · Tailwind CSS",
-      "title": "Smart-Paste Notebook — Notes par collage",
+      "title": "Smart-Paste Notebook: Notes par collage",
       "problem": "Un tableau, un graphique ou un extrait copié meurt souvent dans le presse-papiers : les applis de notes demandent de choisir un type de bloc ou un éditeur, et l'étape d'enregistrement s'oublie.",
       "solution": "Développement d'une app React 19 + Vite autour d'un seul geste : coller n'importe où. Un moteur global détecte le Markdown, le HTML ou une image, l'affiche en bloc et l'enregistre automatiquement dans Supabase après 600 ms. Le HTML collé s'exécute dans une iframe isolée avec scripts pour garder les graphiques interactifs ; les pages sont cloisonnées par RLS et les images vivent dans un bucket privé derrière des URLs signées d'une heure.",
       "result": "Un carnet sans bouton Enregistrer ni sélecteur de format : le presse-papiers est toute l'entrée, et chaque bloc reste privé pour son propriétaire sur tous ses appareils.",

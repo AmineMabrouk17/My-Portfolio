@@ -71,7 +71,7 @@ const ASCII_MAP: Record<string, string> = {
   "“": '"',
   "”": '"',
   "–": "-",
-  "—": "-",
+  "\u2014": "-",
   "…": "...",
   "•": "·",
   "€": "EUR",
@@ -110,7 +110,7 @@ function toPdfText(text: string, font: PDFFont): string {
     if (!warnedGlyphs.has(char)) {
       warnedGlyphs.add(char);
       console.warn(
-        `[cv] Dropping glyph U+${char.codePointAt(0)?.toString(16)} — not encodable in WinAnsi.`
+        `[cv] Dropping glyph U+${char.codePointAt(0)?.toString(16)}, not encodable in WinAnsi.`
       );
     }
   }
@@ -423,7 +423,7 @@ async function buildDocument(
   }
 
   c.finish(
-    `${data.name} — ${data.role}`,
+    `${data.name} · ${data.role}`,
     (page, total) => `${page} / ${total}`
   );
 
@@ -450,7 +450,7 @@ export async function renderCvPdf(data: CvDocument): Promise<Uint8Array> {
 
   const { doc } = built;
 
-  doc.setTitle(`${data.name} — CV (${data.locale.toUpperCase()})`);
+  doc.setTitle(`${data.name} | CV (${data.locale.toUpperCase()})`);
   doc.setAuthor(data.name);
   doc.setSubject(data.role);
   doc.setKeywords([

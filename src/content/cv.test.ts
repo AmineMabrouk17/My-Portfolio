@@ -42,7 +42,7 @@ describe("buildCvDocument", () => {
 
     const projects = doc.sections[1].entries;
     expect(projects.map((entry) => entry.title)).toContain(
-      "Cast n Cue — Movie & TV Tracker"
+      "Cast n Cue: Movie & TV Tracker"
     );
 
     expect(doc.sections[2].entries.map((entry) => entry.title)).toContain(
@@ -57,9 +57,9 @@ describe("buildCvDocument", () => {
     expect(projects).toHaveLength(4);
     expect(projects.map((entry) => entry.title)).toEqual([
       "Crypto & Stocks Dashboard",
-      "Cast n Cue — Movie & TV Tracker",
-      "BudgetIQ — AI Budget Planner",
-      "Smart-Paste Notebook — Clipboard-First Notes",
+      "Cast n Cue: Movie & TV Tracker",
+      "BudgetIQ: AI Budget Planner",
+      "Smart-Paste Notebook: Clipboard-First Notes",
     ]);
 
     const printed = JSON.stringify(doc);
@@ -82,7 +82,7 @@ describe("buildCvDocument", () => {
     ]);
     expect(doc.sections[0].entries[0].title).toBe("Développeur Full Stack");
     expect(doc.sections[4].entries[0].tags).toContain(
-      "Arabe — Langue maternelle"
+      "Arabe (Langue maternelle)"
     );
   });
 
@@ -109,16 +109,16 @@ describe("buildCvDocument", () => {
   it("changes the CV when a content entry changes", () => {
     const before = buildCvDocument("en");
     const edited = clone(en);
-    edited.proj.castcue.title = "Cast n Cue — Renamed";
+    edited.proj.castcue.title = "Cast n Cue: Renamed";
 
     const after = buildCvDocument("en", { dictionaries: { en: edited } });
 
     const titles = (doc: ReturnType<typeof buildCvDocument>) =>
       doc.sections[1].entries.map((entry) => entry.title);
 
-    expect(titles(before)).toContain("Cast n Cue — Movie & TV Tracker");
-    expect(titles(after)).toContain("Cast n Cue — Renamed");
-    expect(titles(after)).not.toContain("Cast n Cue — Movie & TV Tracker");
+    expect(titles(before)).toContain("Cast n Cue: Movie & TV Tracker");
+    expect(titles(after)).toContain("Cast n Cue: Renamed");
+    expect(titles(after)).not.toContain("Cast n Cue: Movie & TV Tracker");
   });
 });
 

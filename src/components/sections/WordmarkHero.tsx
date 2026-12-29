@@ -70,7 +70,7 @@ export default function WordmarkHero() {
               <li key={href}>
                 <a href={href} target="_blank" rel="noopener noreferrer">
                   <span aria-hidden="true">↗</span>
-                  {t(key).split(" — ")[0]}
+                  {t(key).split(": ")[0]}
                 </a>
               </li>
             ))}

@@ -1,4 +1,4 @@
-# Visual review — critique round 3
+# Visual review: critique round 3
 
 Third pass. Four isolated design assessments (chrome, identity, proof, conversion)
 plus mechanical evidence, then eight atomic commits.
@@ -24,10 +24,10 @@ plus mechanical evidence, then eight atomic commits.
 
  projects
 -  <ProjectFilter />                /* framework + capability + property + channel */
--  defaultOpen={slug === "rakt3adi"} /* row 3 — off-screen on arrival */
+-  defaultOpen={slug === "rakt3adi"} /* row 3, off-screen on arrival */
 +  every card: title, one-line "what it is", closed case study
 +  1200x800 letterboxed WebP      /* was cropped 29-34% at desktop */
-+  alt="<project> — product screenshot"
++  alt="<project>, product screenshot"
 +  aria-controls panel always exists
 
  nav / i18n

@@ -1,4 +1,4 @@
-# Visual review — critique round 2
+# Visual review: critique round 2
 
 Second full critique, run part by part (chrome/hero, identity, proof, conversion)
 with four isolated design assessments plus a mechanical evidence pass.

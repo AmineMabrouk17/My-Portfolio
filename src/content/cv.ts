@@ -62,7 +62,7 @@ function getPath(source: unknown, path: string): unknown {
 
 const defaultOnMissing = ({ locale, key }: { locale: CvLocale; key: string }) => {
   console.warn(
-    `[cv] Missing ${locale} translation "${key}" — falling back to English.`
+    `[cv] Missing ${locale} translation "${key}", falling back to English.`
   );
 };
 
@@ -130,7 +130,7 @@ export function buildCvDocument(
       if (!item || typeof item !== "object") return null;
       const { name, level } = item as { name?: unknown; level?: unknown };
       if (typeof name !== "string" || typeof level !== "string") return null;
-      return `${name} — ${level}`;
+      return `${name} (${level})`;
     })
     .filter((item): item is string => Boolean(item));
 

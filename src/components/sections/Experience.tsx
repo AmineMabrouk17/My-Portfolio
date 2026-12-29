@@ -149,7 +149,7 @@ export default function Experience() {
     cards.forEach((card, i) => card.style.setProperty("--i", String(i)));
 
     // Cards arrive as they enter; the rail follows whichever card crosses the
-    // middle of the viewport. Both are IntersectionObservers — the GSAP
+    // middle of the viewport. Both are IntersectionObservers: the GSAP
     // timelines and ScrollTriggers that did this were a large slice of the
     // phone's main-thread time.
     const reveal = new IntersectionObserver(
@@ -248,7 +248,7 @@ export default function Experience() {
                             .querySelector(`[data-card-index="${i}"]`)
                             ?.scrollIntoView({ behavior: "smooth", block: "center" });
                         }}
-                        aria-label={`${t(job.titleKey)} — ${t(job.dateKey)}`}
+                        aria-label={`${t(job.titleKey)}: ${t(job.dateKey)}`}
                         className="relative z-10 mb-[56px] -ms-3.5 grid h-11 w-11 place-items-center rounded-full cursor-pointer last:mb-0"
                       >
                         <span

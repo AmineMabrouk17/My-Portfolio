@@ -61,7 +61,7 @@ function CaseStudyDrawer({
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={`${open ? t("proj.labels.hide") : t("proj.labels.details")} — ${title}`}
+        aria-label={`${open ? t("proj.labels.hide") : t("proj.labels.details")}: ${title}`}
         className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-[var(--color-accent)] transition-colors hover:text-[var(--color-accent-2)] cursor-pointer"
       >
         <svg
@@ -141,7 +141,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <img
               ref={shotRef}
               src={project.screenshot}
-              alt={`${t(project.titleKey)} — ${t("proj.alt")}`}
+              alt={`${t(project.titleKey)}: ${t("proj.alt")}`}
               width={1200}
               height={800}
               loading="lazy"
@@ -153,7 +153,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             />
           </picture>
           {/* Warm scrim keeps foreign app palettes inside the room at rest;
-              full colour is the hover/focus reward — and the resting state on
+              full colour is the hover/focus reward, and the resting state on
               touch, where there is no hover (see the `hover: none` rule in
               globals.css). */}
           <div
@@ -198,7 +198,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {!project.link && !project.source && (
               <a
                 href={`mailto:amx72001@gmail.com?subject=${encodeURIComponent(
-                  `${t("proj.ask")} — ${t(project.titleKey)}`
+                  `${t("proj.ask")}: ${t(project.titleKey)}`
                 )}`}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--color-field-border)] px-5 text-sm font-semibold text-[var(--color-text)] no-underline transition-colors hover:border-[var(--color-accent)] hover:bg-white/[0.04]"
               >
@@ -211,7 +211,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   strength={0.2}
-                  aria-label={`${t("proj.demo")} — ${t(project.titleKey)}`}
+                  aria-label={`${t("proj.demo")}: ${t(project.titleKey)}`}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 text-sm font-semibold text-[var(--color-accent-dark)] no-underline transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -227,7 +227,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   strength={0.2}
-                  aria-label={`${t("proj.source")} — ${t(project.titleKey)}`}
+                  aria-label={`${t("proj.source")}: ${t(project.titleKey)}`}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--color-field-border)] px-5 text-sm font-semibold text-[var(--color-text)] no-underline transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent)]"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

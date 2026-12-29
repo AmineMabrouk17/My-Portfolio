@@ -9,7 +9,7 @@ import s from "./section-rail.module.css";
  * the one crossing the middle of the viewport, and the numbers are the same
  * mono voice the sections use.
  *
- * It is navigation first — every item is a link — and the motion is the
+ * It is navigation first: every item is a link, and the motion is the
  * scroll relationship itself, not decoration.
  *
  * Position is measured from geometry on every frame rather than held by an
@@ -47,7 +47,7 @@ export default function SectionRail() {
       rail.dataset.shown = window.scrollY > window.innerHeight * 0.55 ? "true" : "false";
 
       // The reading line sits at the middle of the viewport. The active item is
-      // the last section whose top has passed it — which keeps the rail honest
+      // the last section whose top has passed it: which keeps the rail honest
       // through tall sections, gaps between them, and sections that re-mount.
       const line = window.scrollY + window.innerHeight * 0.5;
       let next: string = SECTIONS[0].id;

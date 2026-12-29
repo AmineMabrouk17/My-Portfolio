@@ -76,8 +76,8 @@ Rules:
 - **Preserve** the design: palette, type, spacing, hero composition, section
   order, EN/FR/AR, RTL, reduced-motion behaviour, keyboard access, all
   animations' *observable outcome*.
-- **Allowed:** same-outcome rewrites — moving an initial state from JS into CSS,
-  lazy-loading a library, image quality down to 60 — as long as the visible
+- **Allowed:** same-outcome rewrites, moving an initial state from JS into CSS,
+  lazy-loading a library, image quality down to 60, as long as the visible
   result is identical (decided 2026-12-02).
 - **Do not** remove features, lazy-load content that must be in the first
   paint, or change `next.config` image quality below 60.
@@ -89,13 +89,13 @@ Rules:
 
 ## Checkpoint and brief
 
-The loop merges on green **without waiting** — decided 2026-12-02. It squashes to
+The loop merges on green **without waiting**: decided 2026-12-02. It squashes to
 `main`, then verifies production within 3 minutes and reverts the merge if any
 target regressed. The brief is written to the PR body and quoted in the final
 message:
 
 ```
-Perf iteration <n> — <one-line change>
+Perf iteration <n>, <one-line change>
 local:   LCP <x> ms (was <y>), CLS <a>, JS <b> KB (was <c>)
 prod:    <filled after merge>
 diff:    <files, +/– lines>
@@ -124,7 +124,7 @@ revert with `git revert <sha>` if a target regressed.
 ## Endgame
 
 If deferring GSAP and Lenis lands within 250 ms of the LCP target, attempt the
-large lever — the seven below-the-fold sections as server components. Beyond
+large lever, the seven below-the-fold sections as server components. Beyond
 that gap, stop and report instead (decided 2026-12-02).
 
 ## Known state at time of writing

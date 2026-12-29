@@ -96,7 +96,7 @@ html[lang="ar"] body {
     sans-serif;
 }
 
-/* Background ambiance — two warm lamps and one cold, so the room reads lit
+/* Background ambiance: two warm lamps and one cold, so the room reads lit
    rather than gradient-washed. */
 body::before {
   content: "";
@@ -136,7 +136,7 @@ body::after {
   background-image: var(--grad);
 }
 
-/* Reveal animation — opt-in enhancement.
+/* Reveal animation: opt-in enhancement.
    Content is visible by default; the prepaint script adds .js to <html> and
    only then does a reveal start hidden, so a blocked/slow script never leaves
    the page blank. */
@@ -267,8 +267,8 @@ html[lang="ar"] .font-mono {
 
 /* Arabic is a joined script: letter-spacing pulls the joins apart, so every
    tracked register (eyebrows, meta, chips, ticker) drops its tracking in RTL.
-   The Latin wordmark and the "A M" mark keep theirs — they are Latin by
-   design — and opt out with `.keep-tracking`. */
+   The Latin wordmark and the "A M" mark keep theirs, they are Latin by
+   design, and opt out with `.keep-tracking`. */
 html[dir="rtl"] [class*="tracking-"]:not(.keep-tracking),
 html[dir="rtl"] [class*="font-mono"]:not(.keep-tracking) {
   letter-spacing: normal;
@@ -325,7 +325,7 @@ html[dir="rtl"] [class*="font-mono"]:not(.keep-tracking) {
   color: var(--color-text);
 }
 
-/* Visible focus everywhere — never rely on the browser default alone */
+/* Visible focus everywhere: never rely on the browser default alone */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
@@ -363,7 +363,7 @@ html[dir="rtl"] [class*="font-mono"]:not(.keep-tracking) {
 
 /* ------------------------------------------------------------------
    The lamp: a warm light that follows a precise pointer. Kept faint on
-   purpose — it should read as room light, never as an effect.
+   purpose, it should read as room light, never as an effect.
    ------------------------------------------------------------------ */
 .cursor-light {
   position: fixed;
@@ -485,7 +485,7 @@ footer::before {
    ------------------------------------------------------------------ */
 
 /* Contact, every tappable surface. 3% at 140ms reads as contact, not bounce.
-   Declared on `:active` only, so the release stays instant and crisp — and
+   Declared on `:active` only, so the release stays instant and crisp, and
    so it cannot overwrite the hover transitions these elements already have. */
 @media (prefers-reduced-motion: no-preference) {
   :where(a[href], button:not(:disabled), summary, [role="button"]):active {
@@ -562,7 +562,7 @@ footer::before {
 /* Project screenshots: the scrim below them is the placeholder, so the
    bitmap can fade over it instead of popping in on decode. Gated on the
    prepaint `js` class so a broken script never hides the work. `filter` is
-   listed here because this unlayered rule owns the shorthand — the
+   listed here because this unlayered rule owns the shorthand, the
    saturate-on-hover still has to run. */
 html.js .project-shot {
   opacity: 0;
@@ -621,7 +621,7 @@ html.js .project-shot[data-loaded="true"] {
   scale: 0.97;
 }
 
-/* Mobile nav menu — grows out of the toggle at the top of the pill.
+/* Mobile nav menu: grows out of the toggle at the top of the pill.
    Desktop keeps the plain flex row; only the collapsed mobile state animates.
    Uses `transform`, not `translate`/`scale`, because the centering utility on
    this element already owns the `translate` property. */
@@ -655,7 +655,7 @@ html.js .project-shot[data-loaded="true"] {
   }
 }
 
-/* Language disclosure — same recipe, anchored to its trigger. */
+/* Language disclosure: same recipe, anchored to its trigger. */
 .lang-menu,
 .cv-menu {
   transform-origin: top right;

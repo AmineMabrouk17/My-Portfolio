@@ -145,7 +145,7 @@
 }
 
 /* The window starts open on the first letter, so the hero is never blank
-   while the light travels — it ignites the rest of the name. The base state
+   while the light travels, it ignites the rest of the name. The base state
    above is the composed one, so a browser that cannot run this still shows
    the name. */
 @keyframes ignite {

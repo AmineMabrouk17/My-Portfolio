@@ -1,13 +1,13 @@
-# Motion lab — five prototypes
+# Motion lab: five prototypes
 
 Five motion-graphic studies for this portfolio, built in the site's own world:
-**The Night Workshop** — night-ink ground, a 60px measuring grid, one ember
+**The Night Workshop**: night-ink ground, a 60px measuring grid, one ember
 ramp, Instrument Sans speaking and JetBrains Mono annotating.
 
 Each prototype is a self-contained HTML scene whose every pixel is a pure
 function of `t` in milliseconds. `capture.mjs` seeks a scene frame by frame in
 headless Chromium and `encode.sh` writes the MP4 and the GIF, so a re-render
-after a tweak is directly comparable — nothing depends on screen-recording
+after a tweak is directly comparable, nothing depends on screen-recording
 timing.
 
 | # | Prototype | Surface it belongs to | The motion thesis |
@@ -32,7 +32,7 @@ honours `CHROME_PATH`. `encode.sh` needs `ffmpeg`.
 
 ## How this becomes production code
 
-All five are CSS/DOM only — transforms, opacity, `clip-path`, masks. No WebGL,
+All five are CSS/DOM only, transforms, opacity, `clip-path`, masks. No WebGL,
 no new dependency, nothing the current stack cannot express.
 
 - Arrival pieces (1, 2, 3) port as a GSAP timeline or a Motion `animate()`

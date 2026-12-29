@@ -35,9 +35,9 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 
 const siteUrl = "https://my-portfolio-seven-chi-94.vercel.app";
-const title = "Amine Mabrouk — Full Stack Developer Portfolio";
+const title = "Amine Mabrouk | Full Stack Developer Portfolio";
 const description =
-  "Amine Mabrouk — full-stack developer in Tunis building web apps, dashboards and AI-powered MVPs for SaaS founders and small product teams. Next.js, Angular, Laravel, Rust.";
+  "Amine Mabrouk: full-stack developer in Tunis building web apps, dashboards and AI-powered MVPs for SaaS founders and small product teams. Next.js, Angular, Laravel, Rust.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Amine Mabrouk — Full Stack Developer Portfolio",
+    siteName: "Amine Mabrouk | Full Stack Developer Portfolio",
     title,
     description,
     locale: "en_US",

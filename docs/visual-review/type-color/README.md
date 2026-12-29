@@ -1,4 +1,4 @@
-# Visual review — palette and typography refresh
+# Visual review: palette and typography refresh
 
 Second pass on the portfolio: the critique fixes kept the cool ground and the
 single startup sans. This refresh re-tempers the room warm and gives type two
@@ -29,14 +29,14 @@ distinct voices.
 - --color-accent-3:#FFE566   /* yellow */
 + --color-accent:  #ff6b47   /* kiln ember */
 + --color-accent-2:#ffa552   /* lamp flame */
-+ --color-status:  #6fa89b   /* oxidised copper — status only */
++ --color-status:  #6fa89b   /* oxidised copper, status only */
 ```
 
 ## Measured
 
 | Metric | Before | After |
 |---|---|---|
-| Detector findings (desktop) | 13 — 5 warning | **11 — 0 warning** |
+| Detector findings (desktop) | 13 (5 warning) | **11 (0 warning)** |
 | `overused-font` | 1 (Plus Jakarta Sans, 99%) | **0** |
 | `low-contrast` | 0 | 0 |
 | Body size | 15px | **16px** |

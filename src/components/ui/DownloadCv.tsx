@@ -98,7 +98,7 @@ export default function DownloadCv({ className = "" }: { className?: string }) {
         type="button"
         aria-expanded={isOpen}
         aria-controls="cv-menu"
-        aria-label={`${t("cv.download")} — ${t(`cv.${current}`)}`}
+        aria-label={`${t("cv.download")}: ${t(`cv.${current}`)}`}
         aria-busy={busy !== null}
         className="flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-white/5 px-3 text-[14px] font-medium text-[var(--color-muted)] cursor-pointer transition-colors duration-200 hover:border-[var(--color-border-2)] hover:bg-white/10 hover:text-[var(--color-text)] font-[inherit] disabled:cursor-wait disabled:opacity-70"
         disabled={busy !== null}

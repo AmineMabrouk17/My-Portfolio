@@ -36,9 +36,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "Amine Mabrouk — Full Stack Developer Portfolio",
+      name: "Amine Mabrouk | Full Stack Developer Portfolio",
       description:
-        "Amine Mabrouk's portfolio — Full Stack Developer specializing in Angular, Next.js, Node.js and Laravel.",
+        "Amine Mabrouk's portfolio: Full Stack Developer specializing in Angular, Next.js, Node.js and Laravel.",
       inLanguage: ["en", "fr", "ar"],
       publisher: { "@id": `${siteUrl}/#person` },
     },

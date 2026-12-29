@@ -1,4 +1,4 @@
-# Folia — project replacement
+# Folia: project replacement
 
 Before/after evidence for swapping the SaletBot card out of the project grid.
 
@@ -13,4 +13,4 @@ The before capture is the deployed production build; the after capture is
 <https://folia.cast-cue.workers.dev> (42 KB, quality 82).
 
 Production: <https://folia.cast-cue.workers.dev>. The repository is private, so
-the card shows the live demo only — no Source Code button.
+the card shows the live demo only, no Source Code button.

@@ -7,7 +7,7 @@
     "contact": "Contact",
     "label": "Primary",
     "menu": "Menu",
-    "home": "Amine Mabrouk — back to top",
+    "home": "Amine Mabrouk · back to top",
     "backToTop": "Back to top",
     "language": "Language",
     "skip": "Skip to content"
@@ -16,7 +16,7 @@
     "tag": "Open to remote full-time & freelance · Tunis · UTC+1",
     "headline": "I built an Arabic-first marketplace, an AI finance dashboard, and a private reading library,",
     "headlineAccent": "end to end.",
-    "role": "Full Stack Developer — Angular · Laravel · Next.js · Python",
+    "role": "Full Stack Developer | Angular · Laravel · Next.js · Python",
     "cta1": "Discuss your project",
     "cta2": "See all 6 projects",
     "portraitAlt": "Portrait of Amine Mabrouk, lit from one side against a warm dark background"
@@ -63,7 +63,7 @@
     "sub": "I went from engineering intern to Full Stack Developer at Infraway, where I build and maintain production web applications.",
     "job1": {
       "title": "Full Stack Developer",
-      "desc": "Nouara Platform — Operations & Management Dashboard",
+      "desc": "Nouara Platform: Operations & Management Dashboard",
       "b1": "Developed and maintained full-stack features using Angular for the frontend and Laravel (PHP) for the backend REST APIs",
       "b2": "Shipped platform features end to end, from database schema changes to frontend UI integration and production deployments",
       "b3": "Kept the code maintainable with Git/GitHub workflows, code reviews, and modular components",
@@ -84,7 +84,7 @@
     "sub": "Six projects: web platforms, an AI finance dashboard and a private reading library. Every card has the case study, the stack, and a live link or a way to ask about it.",
     "castcue": {
       "sub": "Next.js · Cloudflare Workers · D1 Database",
-      "title": "Cast n Cue — Movie & TV Tracker",
+      "title": "Cast n Cue: Movie & TV Tracker",
       "problem": "Juggling a dozen shows at once means losing track of where you stopped, what airs next, and what's worth watching.",
       "solution": "Built an episode-level media tracker on Cloudflare Workers + D1 with TMDB/Trakt/TVmaze search, half-star ratings, private autosaved notes, watchlist roulette, and Google sign-in via Better Auth.",
       "result": "A free app that bookmarks movies, series and episodes, and keeps your watchlist and progress private and one click away.",
@@ -92,7 +92,7 @@
     },
     "gamestore": {
       "sub": "Next.js · Cloudflare D1 · Arabic RTL",
-      "title": "GameStore TN — Gaming Accounts Marketplace",
+      "title": "GameStore TN: Gaming Accounts Marketplace",
       "problem": "Tunisian gamers buy and sell game accounts through scattered Facebook posts and WhatsApp chats, with no listing, price, or availability in one place.",
       "solution": "Built a bilingual Arabic/French marketplace on Cloudflare Workers + D1: a filterable catalog, RTL and LTR layouts, availability badges, a WhatsApp hand-off that pre-fills the listing, and an admin console with full CRUD and one-click mark-as-sold.",
       "result": "A local marketplace that matches how payments work here: listings stay current, and every purchase starts from a message that is already written.",
@@ -100,7 +100,7 @@
     },
     "budgetiq": {
       "sub": "Next.js · Gemini AI · Supabase · Analytics",
-      "title": "BudgetIQ — AI Budget Planner",
+      "title": "BudgetIQ: AI Budget Planner",
       "problem": "Managing personal finances across salary, expenses, and assets is fragmented, and most tools offer no simple way to log spending.",
       "solution": "Built an open-source finance manager with Supabase auth, real-time dashboards, category charts, daily quotes, and a Gemini AI chatbot that parses natural language to suggest transactions.",
       "result": "A planner where chatting in plain language captures expenses and income into a live dashboard.",
@@ -108,7 +108,7 @@
     },
     "folia": {
       "sub": "TanStack Start · Cloudflare Workers · D1 · R2",
-      "title": "Folia — Private Reading Library",
+      "title": "Folia: Private Reading Library",
       "problem": "Reading progress, highlights and bookmarks scatter across apps and devices, and most readers either lock you to one store or move your library into someone else's cloud.",
       "solution": "Built a full-stack TanStack Start app on Cloudflare Workers: a D1 library through Drizzle for books, chapters, highlights, bookmarks and progress, private PDF uploads capped at 20 MB in R2 opened in the browser's native viewer, optimistic TanStack Query mutations, light/sepia/dark page and reader themes, keyboard shortcuts, and notes exported as a text file.",
       "result": "A private library where every highlight, bookmark and page position follows you between devices, and the PDF stays yours.",
@@ -116,7 +116,7 @@
     },
     "smartpaste": {
       "sub": "React 19 · Vite · Supabase · Tailwind CSS",
-      "title": "Smart-Paste Notebook — Clipboard-First Notes",
+      "title": "Smart-Paste Notebook: Clipboard-First Notes",
       "problem": "A copied table, chart, or snippet usually dies in the clipboard: note apps ask you to pick a block type or an editor, and the save step is easy to forget.",
       "solution": "Built a React 19 + Vite app around one gesture: paste anywhere and a global engine detects Markdown, HTML, or an image, renders it as a block, and auto-saves to Supabase after 600 ms. Pasted HTML runs in a sandboxed iframe with scripts so live charts keep working; pages are isolated by row-level security and images live in a private bucket behind one-hour signed URLs.",
       "result": "A notebook with no Save button and no format picker: the clipboard is the whole input, and every block stays private to its owner across devices.",

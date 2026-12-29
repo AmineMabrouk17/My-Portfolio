@@ -18,7 +18,7 @@ export default function About() {
       <div className="about-texture" />
 
       <div className="relative mx-auto max-w-[1200px] px-8">
-        {/* Same header grammar as every other section — About is not a
+        {/* Same header grammar as every other section, About is not a
             centered exception. */}
         <ScrollReveal>
           <div className="mb-12 flex items-end justify-between flex-wrap gap-5">
@@ -48,7 +48,7 @@ export default function About() {
           {/* The marquee row is `w-max` by design. Without `min-w-0` the single
               mobile column sizes itself to that row (11k–16k px), which also
               stretches the sibling cell, and the reveal observer never sees 12%
-              of either one — leaving both invisible on every phone and tablet. */}
+              of either one, leaving both invisible on every phone and tablet. */}
           <ScrollReveal delay={80} className="min-w-0">
             <Marquee rows={[words]} />
           </ScrollReveal>

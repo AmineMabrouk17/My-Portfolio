@@ -22,10 +22,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Routes
 
-- `/` — Main portfolio
-- `/landing-1`, `/landing-2`, `/landing-3` — Arabic course landing pages
-- `/concepts/gumroad` — Gumroad marketplace concept
-- `/concepts/redeemly` — Redeemly topup platform concept
+- `/`: Main portfolio
+- `/landing-1`, `/landing-2`, `/landing-3`, Arabic course landing pages
+- `/concepts/gumroad`: Gumroad marketplace concept
+- `/concepts/redeemly`: Redeemly topup platform concept
 
 ## Scripts
 

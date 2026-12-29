@@ -325,7 +325,7 @@
       "name": "Section Header",
       "kind": "custom",
       "refersTo": "section-header",
-      "description": "Mono label, machined headline, muted sub-line — the shared opening of all seven sections.",
+      "description": "Mono label, machined headline, muted sub-line: the shared opening of all seven sections.",
       "html": "<div class=\"ds-header\"><div class=\"ds-header-label\">02 / SKILLS</div><div class=\"ds-header-row\"><h2 class=\"ds-header-title\">Technical toolkit.</h2><p class=\"ds-header-sub\">From modern frontends to scalable backends and DevOps pipelines.</p></div></div>",
       "css": ".ds-header { font-family:\"Instrument Sans\", ui-sans-serif, system-ui, sans-serif; } .ds-header-label { color:#ff6b47; font-family:\"JetBrains Mono\", ui-monospace, SFMono-Regular, monospace; font-size:12px; font-weight:500; letter-spacing:0.16em; margin-bottom:8px; } .ds-header-row { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px; } .ds-header-title { margin:0; color:#f3ece6; font-size:clamp(32px,4.2vw,46px); font-weight:700; line-height:1.05; letter-spacing:-0.025em; } .ds-header-sub { margin:0; color:#a89e97; font-size:16px; line-height:1.65; max-width:480px; }"
     },
@@ -340,7 +340,7 @@
   ],
   "narrative": {
     "northStar": "The Night Workshop",
-    "overview": "The site is a workshop after dark: a warm charcoal room, a bench of finished artifacts, and ember task lighting that falls only where someone is working. The darkness is not moody for its own sake — it is what makes the light legible. Ember and flame behave like lamp filaments and solder points: small, hot, and never used as wallpaper.\n\nDensity is moderate and rhythmic. Each section opens the same way — a mono label in warm type, a headline pinned to the left edge, a muted sub-line across the page — then fills the bench with a single kind of artifact. Nothing floats free of the ground.\n\nMotion is the workshop's tell: a 30px rise on reveal, spring physics on tilt and press, a magnetic pull on the primary actions. The first viewport establishes the warm ramp immediately — there is no second palette anywhere on the page.",
+    "overview": "The site is a workshop after dark: a warm charcoal room, a bench of finished artifacts, and ember task lighting that falls only where someone is working. The darkness is not moody for its own sake: it is what makes the light legible. Ember and flame behave like lamp filaments and solder points: small, hot, and never used as wallpaper.\n\nDensity is moderate and rhythmic. Each section opens the same way: a mono label in warm type, a headline pinned to the left edge, a muted sub-line across the page, then fills the bench with a single kind of artifact. Nothing floats free of the ground.\n\nMotion is the workshop's tell: a 30px rise on reveal, spring physics on tilt and press, a magnetic pull on the primary actions. The first viewport establishes the warm ramp immediately; there is no second palette anywhere on the page.",
     "keyCharacteristics": [
       "Warm charcoal ground with a subtle 60px grid and two warm glows plus one cold",
       "Ember used as signal, never as fill area; one cool hue reserved for status",
@@ -352,7 +352,7 @@
     "rules": [
       {
         "name": "The Workbench Rule",
-        "body": "Warm color marks an active thing — a label, a focus ring, a live control, a hover rule. If warm color is covering more than a small fraction of a viewport, it has become decoration and the design is wrong.",
+        "body": "Warm color marks an active thing: a label, a focus ring, a live control, a hover rule. If warm color is covering more than a small fraction of a viewport, it has become decoration and the design is wrong.",
         "section": "colors"
       },
       {
@@ -402,7 +402,7 @@
       "Don't use Oxidised Copper for a button, link, or focus ring.",
       "Don't add a drop shadow to a resting card.",
       "Don't set body copy below 16px, or set a paragraph in mono.",
-      "Don't mix radii — pills for controls, 18px cards, 28px panel."
+      "Don't mix radii: pills for controls, 18px cards, 28px panel."
     ]
   }
 }

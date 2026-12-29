@@ -1,4 +1,4 @@
-# Smart-Paste Notebook — project addition
+# Smart-Paste Notebook: project addition
 
 Before/after evidence for the seventh project card.
 

@@ -50,8 +50,8 @@ export const contact = {
   phoneDisplay: "+216 27 865 121",
   github: "https://github.com/AmineMabrouk17",
   githubLabel: "github.com/AmineMabrouk17",
-  linkedin: "https://www.linkedin.com/in/amine-mabrouk",
-  linkedinLabel: "linkedin.com/in/amine-mabrouk",
+  linkedin: "https://www.linkedin.com/in/amine-mabroukk/",
+  linkedinLabel: "linkedin.com/in/amine-mabroukk",
   siteLabel: "aminemabrouk.vercel.app",
 } as const;
 
@@ -59,7 +59,7 @@ export const skillGroups: readonly SkillGroup[] = [
   {
     id: "frontend",
     icon: "window",
-    tags: ["Angular", "Next.js", "React", "TypeScript", "Tailwind CSS", "HeroUI"],
+    tags: ["Angular", "Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
   {
     id: "backend",
@@ -82,7 +82,6 @@ export const skillGroups: readonly SkillGroup[] = [
       "PostgreSQL",
       "Supabase",
       "Cloudflare D1",
-      "Upstash Redis",
       "MySQL",
       "SQLite",
     ],
@@ -139,7 +138,6 @@ export const projects: readonly ProjectEntry[] = [
       "Cloudflare Workers",
       "Cloudflare D1",
       "Better Auth",
-      "HeroUI",
     ],
     link: "https://cast-cue.cast-cue.workers.dev",
     source: "https://github.com/AmineMabrouk17/Cast-Cue",

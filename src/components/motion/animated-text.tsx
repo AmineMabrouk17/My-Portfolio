@@ -25,7 +25,7 @@ export type AnimatedTextProps = {
  * CSS does all of it: the words start translated inside their overflow-hidden
  * wrapper (globals.css), and flipping `data-reveal` runs a staggered transform
  * transition. The only JavaScript is an IntersectionObserver that flips the
- * attribute once — GSAP used to animate every heading on a throttled phone, and
+ * attribute once: GSAP used to animate every heading on a throttled phone, and
  * that work showed up as main-thread time in Lighthouse.
  */
 export function AnimatedText({

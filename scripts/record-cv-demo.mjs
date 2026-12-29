@@ -5,7 +5,7 @@
  *   BASE_URL=http://127.0.0.1:3100 CHROME_PATH=/path/to/chrome node scripts/record-cv-demo.mjs
  *
  * With EDIT_DEMO=1 the script edits a content entry, waits for the dev server
- * to pick it up, and downloads again — the third segment of the video.
+ * to pick it up, and downloads again: the third segment of the video.
  */
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";

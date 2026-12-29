@@ -22,7 +22,7 @@ export interface MarqueeProps {
  * CSS drives it (`data-marquee` in globals.css): two identical halves on one
  * track, translated -50% on a keyframe, so the wrap is seamless. It used to be
  * two infinite GSAP tweens plus a wheel/touch observer, which kept a ticker
- * running on every frame — the single largest main-thread cost on a phone.
+ * running on every frame: the single largest main-thread cost on a phone.
  */
 export default function Marquee({ rows, className }: MarqueeProps) {
   // Client-only preference, resolved after hydration so server and client

@@ -1,12 +1,12 @@
-# Notes — the portfolio performance loop
+# Notes: the portfolio performance loop
 
 ## The thing
 
-`/root/My-Portfolio` — Amine Mabrouk's portfolio. Next.js 16 App Router,
+`/root/My-Portfolio`, Amine Mabrouk's portfolio. Next.js 16 App Router,
 React 19, Tailwind v4, GSAP + Lenis for scroll motion, sharp for images,
 deployed by Vercel from `main` (`my-portfolio-seven-chi-94.vercel.app`).
 
-One route matters: `/` — hero, about, skills, experience, projects, education,
+One route matters: `/`, hero, about, skills, experience, projects, education,
 contact. EN / FR / AR with RTL. Dark only, by design.
 
 ## The three numbers
@@ -75,14 +75,14 @@ Consequences that shape the workflow:
    CSS (`translateY(115%)` + a `data-ready` attribute), so the words are hidden
    before paint without GSAP, then animate when it arrives.
 2. Hero AVIF at `quality={60}`: ~73 → ~55 KB.
-3. Convert the seven below-the-fold sections to server components — the real
+3. Convert the seven below-the-fold sections to server components, the real
    fix, and a large one. Only if 1 and 2 fall short.
 
 ## Vocabulary
 
-- **brief** — the checkpoint artefact: before/after numbers, the diff, the
+- **brief**: the checkpoint artefact: before/after numbers, the diff, the
   production measurement, and a link to the PR. Not a wall of logs.
-- **production run** — three measurements against
+- **production run**: three measurements against
   `https://my-portfolio-seven-chi-94.vercel.app` after a Vercel deploy, median.
-- **regression** — any target metric worse than the previous accepted value, or
+- **regression**: any target metric worse than the previous accepted value, or
   any visual/behavioural change not sanctioned by the "preserve" list.

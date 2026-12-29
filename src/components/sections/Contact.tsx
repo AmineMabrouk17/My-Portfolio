@@ -49,7 +49,7 @@ export default function Contact() {
   }, [handoff]);
 
   const compose = () => {
-    const subject = `${t("contact.form.subject")} — ${name}`;
+    const subject = `${t("contact.form.subject")}: ${name}`;
     const body =
       `${t("contact.form.name")}: ${name}\n` +
       `${t("contact.form.email")}: ${email}\n` +
@@ -88,7 +88,7 @@ export default function Contact() {
       return;
     }
 
-    // We can open a composer, but we cannot confirm delivery — so the page
+    // We can open a composer, but we cannot confirm delivery, so the page
     // never claims the message was sent.
     window.location.href = mailtoHref();
     setHandoff(true);

@@ -92,6 +92,6 @@ Product truth lives in `PRODUCT.md`; the visual system lives in `DESIGN.md`. Kee
 
 ### Routes
 
-- `/` — Main portfolio (single page: Hero, About, Skills, Experience, Projects, Education, Contact)
-- `/concepts/gumroad` — Gumroad marketplace concept (slated for removal; not portfolio evidence)
-- `/concepts/redeemly` — Redeemly topup platform concept (slated for removal; not portfolio evidence)
+- `/`: Main portfolio (single page: Hero, About, Skills, Experience, Projects, Education, Contact)
+- `/concepts/gumroad`: Gumroad marketplace concept (slated for removal; not portfolio evidence)
+- `/concepts/redeemly`: Redeemly topup platform concept (slated for removal; not portfolio evidence)

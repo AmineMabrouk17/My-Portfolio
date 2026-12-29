@@ -1,4 +1,4 @@
-# Visual review — portfolio critique fixes
+# Visual review: portfolio critique fixes
 
 Before/after evidence for the changes in `feat/portfolio-critique-fixes`.
 The "before" captures are the deployed production build; the "after" captures
@@ -20,7 +20,7 @@ so ScrollTrigger reveals are settled rather than mid-animation.
 
 | Metric | Before | After |
 |---|---|---|
-| Detector findings (desktop) | 27 — 1 error, 11 warning | 13 — 0 error, 5 warning |
+| Detector findings (desktop) | 27 (1 error, 11 warning) | 13 (0 error, 5 warning) |
 | `low-contrast` | 8 | 0 |
 | `content-hidden-at-rest` | 1 (error, 41% of text) | 0 |
 | Hydration error (React #418) | present | none |
